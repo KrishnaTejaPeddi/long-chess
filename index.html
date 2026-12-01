@@ -177,6 +177,63 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 #cq button{padding:4px 10px;font-size:12px}
 .crow{display:flex;gap:6px}
 .crow input{flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid rgba(127,127,127,.4);background:var(--bg);color:var(--fg)}
+.mbox{max-width:1000px;margin:auto;width:100%}
+#menu.show{display:flex;animation:fade .25s}
+#m-main-v{display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#m-main-v>*{animation:rise .45s both}
+#m-main-v>#opts{animation-delay:.1s}
+.side{position:sticky;top:0;text-align:center}
+.side .mlogo{margin-top:0}
+.side .big{background:linear-gradient(#8fc556,#74a83e);box-shadow:0 4px 0 #557f2b,0 10px 24px rgba(129,182,76,.25)}
+.side .big:hover{transform:translateY(-1px)}
+.side .alt{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.side .alt:hover{background:rgba(255,255,255,.12)}
+.ver{font-size:12px;opacity:.4;margin:18px 0 0}
+#opts{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:6px 16px 16px}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.1);margin:0 -4px 14px}
+.mbox .tabs button{width:auto;margin:0;padding:12px 16px;font-size:14px;font-weight:600;border-radius:8px 8px 0 0;background:none;color:#f0efe9;opacity:.55;box-shadow:none;border-bottom:3px solid transparent;white-space:nowrap}
+.mbox .tabs button:hover{opacity:.85}
+.mbox .tabs button.on{opacity:1;border-bottom-color:#81b64c}
+.pnl{display:none;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pnl.on{display:grid;animation:fade .2s}
+.mbox .pnl .opt{margin:0}
+.mbox .pnl .opt:hover{background:rgba(255,255,255,.08)}
+.pnl .seg button{padding:6px 11px;font-size:12px}
+#m-help-v{max-width:520px;margin:0 auto}
+@media (max-width:760px){#m-main-v{grid-template-columns:1fr;gap:16px}.side{position:static}.side .mlogo{display:none}.mt{font-size:36px}}
+.ic{width:20px;height:20px;vertical-align:-4px;flex:none;pointer-events:none}
+#hud button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px}
+.st{display:inline-flex;align-items:center;gap:6px}
+.boom .ic{width:36px;height:36px}
+.ct{margin:12px 0 0;font-size:18px;text-align:left}
+.side .mode{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px}
+.ml{flex:none;width:36px;height:36px}
+.ml svg{width:36px;height:36px;display:block}
+.mt2 b{display:block;font-size:15px}
+.mt2 small{opacity:.65;font-size:12px;font-weight:400}
+#mm{display:none;position:fixed;inset:0;z-index:35;background:linear-gradient(160deg,#2b2a27,#1b1a18);color:#f0efe9;overflow:auto;padding:24px 20px;align-items:center}
+#mm.show{display:flex;animation:fade .25s}
+#mm .mbox{max-width:440px;margin:auto;text-align:center}
+#mm-logo svg{width:84px;height:84px}
+#mm h2{margin:10px 0 4px;font-size:30px;font-family:'Playfair Display',Georgia,serif}
+#mm-d{opacity:.7;margin:0 0 18px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}
+.mbox .seg2 button{width:auto;margin:0;padding:7px 12px;font-size:13px;font-weight:600;border-radius:99px;background:#3d3b37;color:#f0efe9;box-shadow:none}
+.mbox .seg2 button.on{background:#81b64c;color:#fff}
+#garden{display:none;position:fixed;inset:0;z-index:40;background:#294d25;flex-direction:column;align-items:center}
+#garden.show{display:flex}
+.gbar{display:flex;align-items:center;gap:8px;width:100%;max-width:780px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;box-sizing:border-box;color:#fff;font:700 15px Inter,sans-serif;flex-wrap:wrap}
+.gs{display:inline-flex;align-items:center;gap:6px}
+.gs svg{width:26px;height:26px}
+#gcards{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+#gcards button{display:flex;align-items:center;gap:6px;padding:4px 8px;background:rgba(255,255,255,.15);color:#fff;box-shadow:none;border:2px solid transparent;font-size:11px;text-align:left;line-height:1.2}
+#gcards button.on{border-color:#ffd24d}
+#gcards button.dim{opacity:.45}
+#gcards svg{width:26px;height:26px;flex:none}
+.gbar>button{background:rgba(255,255,255,.2);color:#fff;box-shadow:none;padding:6px 10px}
+#gv{border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.4);flex:none}
+#gmsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 #smsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 .cf{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cf linear forwards}
 @keyframes cf{0%{opacity:1}100%{opacity:1;transform:translateY(105vh) rotate(720deg)}}
@@ -185,14 +242,14 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 </head>
 <body>
 <h1>Long Chess</h1>
-<div id="hud"><div id="players"></div><div class="row"><div id="status" aria-live="polite"></div><button id="snd">🔊</button><button id="chatbtn" title="Chat">💬</button><button id="undo" title="Undo">↶</button><button id="again">☰ Menu</button></div><div id="moves"></div></div>
+<div id="hud"><div id="players"></div><div class="row"><div id="status" aria-live="polite"></div><button id="snd" aria-label="Sound"></button><button id="chatbtn" title="Chat" aria-label="Chat"></button><button id="undo" title="Undo" aria-label="Undo"></button><button id="again" aria-label="Menu"></button></div><div id="moves"></div></div>
 <div id='bubble'></div>
 <div id='chat'><div id='clog'></div><div id='cq'></div><div class='crow'><input id='cin' maxlength='80' placeholder='Talk back…'><button id='csend'>Send</button></div></div>
-<div id='snake'><div class='sbar'><b id='sc'>🍎 0</b><b id='sb'>🏆 0</b><span class='sp'></span><button id='smode'>Classic</button><button id='sx'>✕</button></div><canvas id='sv'></canvas><div id='smsg'></div></div>
+<div id='mm'><div class='mbox'><div id='mm-logo'></div><h2 id='mm-t'></h2><p id='mm-d'></p><div id='mm-opts'></div><button class='big' id='mm-go'></button><button class='alt' id='mm-back'>Back</button></div></div>
+<div id='garden'><div class='gbar'><span class='gs'><svg id='gsi' viewBox='0 0 24 24'></svg><b id='gsun'>150</b></span><div id='gcards'></div><b id='gprog'></b><button id='gx' aria-label='Close'></button></div><canvas id='gv'></canvas><div id='gmsg'></div></div>
+<div id='snake'><div class='sbar'><b class='st'><i id='sci'></i><span id='sc'>0</span></b><b class='st'><i id='sbi'></i><span id='sb'>0</span></b><span class='sp'></span><button id='smode'>Classic</button><button id='sx' aria-label='Close'></button></div><canvas id='sv'></canvas><div id='smsg'></div></div>
 <div id='menu'><div class='mbox'>
-<div id='m-main-v'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'>Play</button><div class='mh'>Quick modes</div><div id='presets'></div><button class='alt' id='m-camp'>Campaign <span id='camp-prog'></span></button><button class='alt' id='m-daily'>Daily challenge</button><button class='alt' id='m-snake'>Snake</button><button class='alt' id='m-custom'>Custom game…</button><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-resign' hidden>Resign game</button></div>
-<div id='m-custom-v' hidden><h2>Custom game</h2><div id='opts'></div><button class='big' id='start'>Start game</button><button class='alt' id='back1'>Back</button></div>
-<div id='m-camp-v' hidden><h2>Campaign</h2><p>Beat each stage to unlock the next one.</p><div id='stages'></div><button class='alt' id='back3'>Back</button></div>
+<div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><div class='mh'>More games</div><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
 <div id='m-help-v' hidden><h2>How to play</h2><p>Tap a piece, then tap a dot to move it. Pieces move like normal chess, but the board is 8 wide and as long as you choose, so the armies start far apart.</p><ul><li><b>Moves per turn</b> – move several times in a row.</li><li><b>Slide limit</b> – caps how far rooks, bishops and queens glide.</li><li><b>Pawn first run / speed</b> – how far pawns can walk.</li><li><b>King stride</b> – the king can step further.</li><li><b>Reinforcements</b> – a free pawn joins each army every few rounds.</li><li><b>Fog of war</b> – you only see enemies near your own pieces.</li><li><b>King race</b> – you can also win by walking your king to the far end.</li><li><b>Hidden mines</b> – stepping on one destroys your piece (kings are safe).</li><li><b>Wrap-around</b> – pieces can leave one side and appear on the other.</li><li><b>Capture bonus</b> – a capture gives you another move.</li><li><b>Clock</b> – run out of time and you lose.</li><li><b>Checkers</b> – pieces move diagonally, jumping is compulsory, reach the far end to crown a king.</li></ul><p>Castling (the king hops 2 squares toward a rook that hasn’t moved) and en passant are included; you can turn them off in Custom game.</p><button class='alt' id='back2'>Back</button></div>
 </div></div>
 <svg width='0' height='0' style='position:absolute'><defs><linearGradient id='gw' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#d2d2d2'/></linearGradient><linearGradient id='gb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6e6e6e'/><stop offset='1' stop-color='#343434'/></linearGradient></defs></svg>
@@ -224,8 +281,8 @@ function pieceSVG(t,c){
 
 // ---- The settings menu (built from this list) ----
 const MENU = [
-  {grp:"Game",k:"game",t:"Game",h:"Chess or checkers, on the same long board",v:[["chess","Chess"],["checkers","Checkers"]],d:"chess"},
-  {grp:"Board & rules",k:"len",   t:"Board length",     h:"How many rows long the board is",
+  {grp:"Board",k:"game",t:"Game",h:"Chess or checkers, on the same long board",v:[["chess","Chess"],["checkers","Checkers"]],d:"chess"},
+  {k:"len",   t:"Board length",     h:"How many rows long the board is",
    v:[[12,"12"],[20,"20"],[30,"30"],[40,"40"]], d:20},
   {k:"per",   t:"Moves per turn",   h:"Each side moves this many times in a row",
    v:[[1,"1 (normal)"],[2,"2"],[3,"3"]], d:1},
@@ -233,18 +290,18 @@ const MENU = [
    v:[[0,"Unlimited"],[3,"3 squares"],[6,"6 squares"],[10,"10 squares"]], d:0},
   {k:"sprint",t:"Pawn first run",   h:"How far a pawn can run on its first move",
    v:[[1,"1 square"],[2,"2 (normal)"],[4,"4 squares"],[8,"8 squares"]], d:2},
-  {k:"fog",   t:"Fog of war",       h:"You only see enemy pieces close to your own",
+  {grp:"Rules",k:"fog",   t:"Fog of war",       h:"You only see enemy pieces close to your own",
    v:[[0,"Off"],[3,"Short sight"],[6,"Long sight"]], d:0},
   {k:"pspeed",t:"Pawn speed",h:"How far pawns can walk on every move",v:[[1,"1 square"],[2,"Up to 2"],[3,"Up to 3"]],d:1},
   {k:"king",t:"King stride",h:"How far the king can step in any direction",v:[[1,"1 (normal)"],[2,"2 squares"],[3,"3 squares"]],d:1},
   {k:"reinf",t:"Reinforcements",h:"A free pawn joins each army every few rounds",v:[[0,"Off"],[5,"Every 5 rounds"],[3,"Every 3 rounds"],[2,"Every 2 rounds"]],d:0},
   {k:"race",t:"Win condition",h:"Checkmate, or also march your king to the far end",v:[[0,"Checkmate only"],[1,"Or king reaches far end"]],d:0},
   {k:"special",t:"Castling & en passant",h:"The special chess moves",v:[[1,"On"],[0,"Off"]],d:1},
-  {grp:"More twists",k:"army",t:"Starting army",h:"Who each side begins with",v:[["std","Standard"],["horde","Extra pawn row"],["cav","Cavalry (all knights)"],["queens","Two queens"],["shuffle","Shuffled back row"]],d:"std"},
+  {grp:"Twists",k:"army",t:"Starting army",h:"Who each side begins with",v:[["std","Standard"],["horde","Extra pawn row"],["cav","Cavalry (all knights)"],["queens","Two queens"],["shuffle","Shuffled back row"]],d:"std"},
   {k:"combo",t:"Capture bonus",h:"Capturing a piece gives you an extra move",v:[[0,"Off"],[1,"On"]],d:0},
   {k:"mines",t:"Hidden mines",h:"Secret mines in no-man’s-land destroy any piece except a king",v:[[0,"None"],[6,"A few"],[12,"Many"],[20,"Minefield"]],d:0},
   {k:"wrap",t:"Side walls",h:"Wrap-around turns the board into a tube: the left and right edges connect",v:[[0,"Solid"],[1,"Wrap-around"]],d:0},
-  {grp:"Opponent & clock",k:"cpu",   t:"Opponent",         h:"Who plays the other side",
+  {grp:"Match",k:"cpu",   t:"Opponent",         h:"Who plays the other side",
    v:[[1,"CPU – Easy"],[2,"CPU – Medium"],[3,"CPU – Hard"],[0,"Another person"]], d:2},
   {k:"side",  t:"You play",         h:"Your colour (white always moves first)",
    v:[["w","White"],["b","Black"]], d:"w"},
@@ -425,7 +482,7 @@ function doMove(r,c,rr,cc){
   let note=(piece.t==="P"?"":piece.t)+"abcdefgh"[r]+(c+1)+(target?"x":"–")+"abcdefgh"[rr]+(cc+1)+(promoted?"=Q":"");
   if(piece.t==="K" && cc===c && Math.abs(rr-r)===2) note=rr>r?"O-O":"O-O-O";
   let boomNow=false; const mk=rr+","+cc;
-  if(mines.has(mk)){ mines.delete(mk); if(piece.t!=="K"){ board[rr][cc]=null; booms.push([rr,cc]); note+="💥"; boomNow=true; } }
+  if(mines.has(mk)){ mines.delete(mk); if(piece.t!=="K"){ board[rr][cc]=null; booms.push([rr,cc]); note+="*"; boomNow=true; } }
   if(target && target.t==="K"){          // can happen with 2+ moves per turn
     over=true; winner=mover; endTitle=(mover==="w"?"White":"Black")+" wins"; endSub="by capturing the king";
   } else if(piece.t==="K" && opts.race && ((mover==="w"&&cc===W-1)||(mover==="b"&&cc===0))){
@@ -573,7 +630,7 @@ function draw(){
     const kc=inCheck(board,turn)?kingSpot(board,turn):null, ks=kc&&sq(kc[0],kc[1]).querySelector('span');
     if(ks) ks.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:380});
   }
-  booms.forEach(([r,c])=>{ const s=sq(r,c); s.insertAdjacentHTML('beforeend','<em class="boom">💥</em>'); s.animate([{boxShadow:'inset 0 0 0 40px #ff9a2e'},{boxShadow:'inset 0 0 0 0 #ff9a2e'}],{duration:700}); });
+  booms.forEach(([r,c])=>{ const s=sq(r,c); s.insertAdjacentHTML('beforeend','<em class="boom">'+ic('boom')+'</em>'); s.animate([{boxShadow:'inset 0 0 0 40px #ff9a2e'},{boxShadow:'inset 0 0 0 0 #ff9a2e'}],{duration:700}); });
   if(booms.length) el.animate([{transform:'translate(0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-3px,-2px)'},{transform:'translate(0)'}],{duration:340});
   booms=[]; spawned=[];
   introPending=false; animPending=false; scrollFlag=false;
@@ -600,7 +657,7 @@ function draw(){
   shownEnd=over;
   document.getElementById('over').classList.toggle('show',over);
 }
-document.getElementById('snd').onclick=e=>{ muted=!muted; e.target.textContent=muted?'🔇':'🔊'; };
+document.getElementById('snd').onclick=()=>{ muted=!muted; $('snd').innerHTML=ic(muted?'mute':'sound'); };
 const openSet=()=>{ document.getElementById('over').classList.remove('show'); openMenu('main'); };
 document.getElementById('again').onclick=openSet;
 document.getElementById('oc').onclick=openSet;
@@ -655,12 +712,12 @@ const PRESETS=[
   {n:'Long Checkers',d:'Checkers on a 20-row board, jumps are compulsory',p:{game:'checkers'}}
 ];
 const $=id=>document.getElementById(id);
-$('presets').innerHTML=PRESETS.map((q,i)=>`<button class='pre' data-i='${i}'><b>${q.n}</b><small>${q.d}</small></button>`).join('');
+
 function setOpts(p){ MENU.forEach(m=>{ if(['cpu','side','theme','pieces','sz','tone','clock','inc','talk'].includes(m.k)) return; $('o-'+m.k).value=(m.k in p)?p[m.k]:m.d; }); syncSegs(); }
-function showView(v){ ['main','custom','help','camp'].forEach(n=>{ $('m-'+n+'-v').hidden = n!==v; }); }
+function showView(v){ ['main','help'].forEach(n=>{ $('m-'+n+'-v').hidden = n!==v; }); }
 function openMenu(v){ $('menu').classList.add('show'); showView(v||'main'); $('m-resume').hidden=!(started&&!over); $('m-resign').hidden=!(started&&!over); showRec(); }
 function closeMenu(){ $('menu').classList.remove('show'); }
-$('presets').onclick=e=>{ const b=e.target.closest('.pre'); if(b){ setOpts(PRESETS[b.dataset.i].p); newGame(); } };
+
 const THEMES={green:['#ebecd0','#779556'],walnut:['#f0d9b5','#b58863'],ice:['#dee3e6','#8ca2ad'],violet:['#e9e1f2','#8877b3'],night:['#9aa7b4','#46525f']};
 const PCOL={classic:['#ffffff','#d2d2d2','#6e6e6e','#343434'],gold:['#fff3c4','#e3b53c','#5d7fc4','#1f2f5c'],coral:['#ffd9cf','#ee7d68','#4fb5ab','#1d5f5a']};
 function applyLook(){
@@ -691,6 +748,21 @@ MENU.forEach(m=>{
 });
 try{ const sv=JSON.parse(localStorage.getItem('longchess-opts')||'null'); if(sv) MENU.forEach(m=>{ if(m.k in sv) $('o-'+m.k).value=sv[m.k]; }); }catch(e){}
 syncSegs();
+// ---- Settings tabs: groups the options into horizontal tabs, each shown as a grid ----
+(function(){
+  const box=$('opts'), groups=[]; let cur=null;
+  [...box.children].forEach(k=>{ if(k.classList.contains('mh')){ cur={name:k.textContent,items:[]}; groups.push(cur); } else if(cur) cur.items.push(k); });
+  box.innerHTML='';
+  const bar=document.createElement('div'); bar.className='tabs';
+  groups.forEach((g,i)=>{
+    const t=document.createElement('button'), pnl=document.createElement('div');
+    t.type='button'; t.textContent=g.name; t.className=i?'':'on'; pnl.className='pnl'+(i?'':' on');
+    g.items.forEach(x=>{ if(x.querySelector('#o-game')) x.hidden=true; pnl.appendChild(x); });
+    t.onclick=()=>{ bar.querySelectorAll('button').forEach(b=>b.classList.remove('on')); t.classList.add('on'); box.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on')); pnl.classList.add('on'); };
+    bar.appendChild(t); box.appendChild(pnl);
+  });
+  box.prepend(bar); box.insertAdjacentHTML('afterbegin','<h3 class="ct">Chess setup</h3>');
+})();
 $('mlogo').innerHTML=pieceSVG('N','w');
 for(let i=0;i<9;i++){ const e=document.createElement('span'); e.className='fp'; e.innerHTML=pieceSVG('PNBRQK'[i%6], i%2?'w':'b');
   e.style.cssText=`left:${5+Math.random()*88}%;width:${44+Math.random()*40}px;animation-duration:${22+Math.random()*20}s;animation-delay:-${Math.random()*30}s`; $('menu').appendChild(e); }
@@ -743,10 +815,10 @@ function onEnd(){
   $('oa').textContent = camp!==null ? (won ? (camp+1<STAGES.length?'Next stage':'Campaign complete!') : 'Retry stage') : 'Play again';
   showRec();
 }
-$('stages').onclick=e=>{ const b=e.target.closest('.pre'); if(b&&!b.disabled) startStage(+b.dataset.i); };
-$('m-camp').onclick=()=>{ renderStages(); showView('camp'); };
-$('m-daily').onclick=daily;
-$('oa').onclick=()=>{ if(camp===null) return newGame(); if(winner===opts.side){ if(camp+1<STAGES.length) startStage(camp+1); else { camp=null; openMenu('main'); } } else startStage(camp); };
+
+
+
+$('oa').onclick=newGame;
 showRec();
 // ---- Nicer sounds: a soft slide before the knock, room echo, richer chimes ----
 let lastDist=1;
@@ -773,7 +845,7 @@ function snApple(){ let a; do{ a=[Math.floor(Math.random()*sn.C),Math.floor(Math
 function snStart(){
   const [C,R]=SN.cfgs[SN.mode], cell=snSize(), vert=R>C, hx=vert?Math.floor(C/2):Math.floor(C/4), hy=vert?Math.floor(R/4):Math.floor(R/2);
   sn={C,R,cell,body:[0,1,2].map(i=>vert?[hx,hy-i]:[hx-i,hy]),dir:vert?[0,1]:[1,0],q:[],apple:null,score:0,run:false,dead:false};
-  snApple(); $('sc').textContent='🍎 0'; $('sb').textContent='🏆 '+snBest(); $('smsg').textContent='Swipe or press an arrow key to start'; snDraw();
+  snApple(); $('sc').textContent='0'; $('sb').textContent=snBest(); $('smsg').textContent='Swipe or press an arrow key to start'; snDraw();
 }
 function snDir(d){
   if(!sn) return; if(sn.dead){ snStart(); return; }
@@ -789,10 +861,10 @@ function snTick(){
   if(hit){
     sn.dead=true; sn.run=false; SFX.snakeDie();
     const b=Math.max(snBest(),sn.score); try{ localStorage.setItem('longchess-snake-'+SN.mode,b); }catch(e){}
-    $('sb').textContent='🏆 '+b; $('smsg').textContent='Game over\nScore '+sn.score+'\nTap or press a key to retry'; return;
+    $('sb').textContent=b; $('smsg').textContent='Game over\nScore '+sn.score+'\nTap or press a key to retry'; return;
   }
   sn.body.unshift(n);
-  if(eat){ sn.score++; SFX.snakeEat(); $('sc').textContent='🍎 '+sn.score; snApple(); } else sn.body.pop();
+  if(eat){ sn.score++; SFX.snakeEat(); $('sc').textContent=sn.score; snApple(); } else sn.body.pop();
   snDraw();
 }
 function snDraw(){
@@ -809,7 +881,7 @@ function snDraw(){
 }
 function snOpen(){ $('snake').classList.add('show'); snStart(); }
 function snClose(){ $('snake').classList.remove('show'); sn=null; }
-setInterval(snTick,115);
+let snTimer=setInterval(snTick,115);
 addEventListener('keydown',e=>{
   if(!$('snake').classList.contains('show')) return;
   e.stopImmediatePropagation();
@@ -826,7 +898,7 @@ $('sv').addEventListener('touchmove',e=>{ const t=e.touches[0], dx=t.clientX-tx,
 $('sv').onclick=()=>{ if(sn&&sn.dead) snStart(); };
 $('smode').onclick=()=>{ SN.mode=SN.mode==='Classic'?'Long':'Classic'; $('smode').textContent=SN.mode; snStart(); };
 $('sx').onclick=snClose;
-$('m-snake').onclick=snOpen;
+
 addEventListener('resize',()=>{ if(sn&&$('snake').classList.contains('show')){ sn.cell=snSize(); snDraw(); } });
 // ---- Checkers (uses the same board, pieces and CPU) ----
 Object.assign(SHAPES,{
@@ -866,7 +938,7 @@ function post(who,t){
   const p=document.createElement('p'), b=document.createElement('b');
   p.className=who; b.textContent=who==='bot'?'CPU ':'You '; p.append(b,t);
   $('clog').appendChild(p); $('clog').scrollTop=1e6;
-  if(who==='bot'){ const bb=$('bubble'); bb.textContent='💬 '+t; bb.classList.add('show'); clearTimeout(bb._t); bb._t=setTimeout(()=>bb.classList.remove('show'),4200); SFX.select(); }
+  if(who==='bot'){ const bb=$('bubble'); bb.textContent=t; bb.classList.add('show'); clearTimeout(bb._t); bb._t=setTimeout(()=>bb.classList.remove('show'),4200); SFX.select(); }
 }
 function say(k){
   if(!started||!opts.cpu||!opts.talk) return;
@@ -890,13 +962,155 @@ $('cq').onclick=e=>{ if(e.target.tagName==='BUTTON') mine(e.target.textContent);
 $('csend').onclick=()=>{ const i=$('cin'), v=i.value.trim().slice(0,80); if(v){ i.value=''; mine(v); } };
 $('cin').onkeydown=e=>{ e.stopPropagation(); if(e.key==='Enter') $('csend').click(); };
 $('chatbtn').onclick=()=>$('chat').classList.toggle('show');
-$('m-play').onclick=newGame;
-$('m-custom').onclick=()=>showView('custom');
+// ---- Icons (replace emojis) ----
+const ICONS={
+  sound:`<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12' fill='none'/>`,
+  mute:`<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M17 9l5 6M22 9l-5 6' fill='none'/>`,
+  chat:`<path d='M4 5h16v11H10l-5 4v-4H4z'/>`,
+  undo:`<path d='M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-4' fill='none'/>`,
+  menu:`<path d='M4 7h16M4 12h16M4 17h16' fill='none'/>`,
+  close:`<path d='M6 6l12 12M18 6L6 18' fill='none'/>`,
+  play:`<path d='M7 4l13 8-13 8z'/>`,
+  apple:`<circle cx='12' cy='14' r='7'/><path d='M12 7c0-2 1-3 3-3' fill='none'/>`,
+  trophy:`<path d='M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8' fill='none'/>`,
+  boom:`<path d='M12 1l2.5 6.5L21 4l-3 6.5L23 12l-5.5 1.5L21 20l-6.5-3L12 23l-2.5-6L3 20l3.5-6.5L1 12l5.5-2L3 4l6.5 3.5z' fill='#ffb020' stroke='#e5541b' stroke-width='1.5'/>`
+};
+const ic=n=>`<svg class='ic' viewBox='0 0 24 24' fill='currentColor' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${ICONS[n]}</svg>`;
+$('snd').innerHTML=ic('sound'); $('chatbtn').innerHTML=ic('chat'); $('undo').innerHTML=ic('undo'); $('again').innerHTML=ic('menu');
+$('sx').innerHTML=ic('close'); $('gx').innerHTML=ic('close'); $('sci').innerHTML=ic('apple'); $('sbi').innerHTML=ic('trophy');
+$('m-play').innerHTML=ic('play')+' Play Chess'; $('mm-go').innerHTML=ic('play')+' Start';
+SFX.sunGet=()=>tone(880,.1,'sine',.1,0,1320);
+
+// ---- Garden Defense (plants vs zombies style, original art) ----
+const GD_SVG={
+  sun:`<g fill='#f5b82e'><circle cx='12' cy='5' r='3'/><circle cx='12' cy='19' r='3'/><circle cx='5' cy='12' r='3'/><circle cx='19' cy='12' r='3'/></g><circle cx='12' cy='12' r='4.8' fill='#8a5a1a'/>`,
+  pea:`<circle cx='11' cy='13' r='7' fill='#5dbb3f'/><rect x='15' y='9' width='7' height='5' rx='2.5' fill='#4a9a31'/><circle cx='9' cy='11' r='1.2' fill='#222'/>`,
+  nut:`<ellipse cx='12' cy='13' rx='7' ry='9' fill='#b9803d'/><circle cx='10' cy='11' r='1.2' fill='#222'/><circle cx='14' cy='11' r='1.2' fill='#222'/>`,
+  cherry:`<circle cx='8' cy='16' r='5' fill='#d6323d'/><circle cx='16' cy='16' r='5' fill='#d6323d'/><path d='M8 11C9 6 13 4 17 4M16 11C16 8 16 6 17 4' stroke='#3d7a24' stroke-width='1.6' fill='none'/>`
+};
+const GD_P={sun:{n:'Sunflower',cost:50,hp:300,cd:4},pea:{n:'Peashooter',cost:100,hp:300,cd:.5},nut:{n:'Wall-nut',cost:50,hp:1500,cd:0},cherry:{n:'Cherry Bomb',cost:150,hp:100,cd:1}};
+const svgImg=(w,h,body)=>{ const i=new Image(); i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>${body}</svg>`); return i; };
+const GD_IMG={}; for(const k in GD_SVG) GD_IMG[k]=svgImg(24,24,GD_SVG[k]);
+const HAT=['',`<path d='M7.5 7L12 0l4.5 7z' fill='#e8803a'/>`,`<rect x='7' y='3' width='10' height='6' rx='1.5' fill='#9aa3aa'/>`];
+const ZS=[0,1,2].map(k=>svgImg(24,28,`<rect x='6' y='16' width='12' height='11' rx='2' fill='#5f6b73'/><rect x='1' y='17' width='6' height='3' rx='1.5' fill='#8aa07a'/><circle cx='12' cy='11' r='5.5' fill='#9bb08a'/><circle cx='10' cy='10' r='1.1' fill='#222'/><circle cx='14.2' cy='10' r='1.1' fill='#222'/><path d='M9.5 13.5h5' stroke='#222'/>${HAT[k]}`));
+const GL=12;   // the lawn is 5 lanes wide and 12 squares long, with the house at the bottom
+let gd=null, gdRaf=0, gdLast=0;
+function gdStart(){
+  const cv=$('gv'), cell=Math.floor(Math.min((innerWidth-16)/5,(innerHeight-130)/GL,84)); cv.width=5*cell; cv.height=GL*cell;
+  const n={easy:14,normal:24,hard:36}[MS.gd.diff];
+  gd={cell,sun:150,g:Array.from({length:5},()=>Array(GL).fill(null)),z:[],pe:[],su:[],sky:4,spawned:0,total:n,next:10,kills:0,sel:'pea',over:0,mul:{easy:.8,normal:1,hard:1.25}[MS.gd.diff]};
+  $('gmsg').textContent=''; gdUI(); $('garden').classList.add('show');
+  cancelAnimationFrame(gdRaf); gdLast=performance.now(); gdRaf=requestAnimationFrame(gdLoop);
+}
+function gdClose(){ gd=null; cancelAnimationFrame(gdRaf); $('garden').classList.remove('show'); }
+function gdUI(){
+  $('gsun').textContent=gd.sun;
+  $('gcards').innerHTML=Object.entries(GD_P).map(([k,p])=>`<button data-k='${k}' class='${gd.sel===k?'on':''}${gd.sun<p.cost?' dim':''}'><svg viewBox='0 0 24 24'>${GD_SVG[k]}</svg><span>${p.n}<br>${p.cost}</span></button>`).join('');
+}
+function gdLoop(now){
+  if(!gd) return;
+  const dt=Math.min((now-gdLast)/1000,.05); gdLast=now;
+  if(!gd.over) gdStep(dt);
+  gdDraw(); gdRaf=requestAnimationFrame(gdLoop);
+}
+function gdStep(dt){
+  const G=gd, s=G.cell;
+  G.sky-=dt; if(G.sky<=0){ G.sky=8+Math.random()*4; G.su.push({x:(.5+Math.random()*4)*s,y:-20,ty:(.6+Math.random()*(GL-1.5))*s,age:0}); }
+  G.next-=dt;
+  if(G.spawned<G.total && G.next<=0){
+    G.next=Math.max(2.5,11-G.spawned*.35); G.spawned++;
+    const q=Math.random(), k=G.spawned>18&&q<.25?2:G.spawned>10&&q<.5?1:0, hp=[200,360,650][k]*G.mul;
+    G.z.push({r:Math.floor(Math.random()*5),x:GL+.2,hp,max:hp,k});
+  }
+  for(let r=0;r<5;r++) for(let c=0;c<GL;c++){
+    const p=G.g[r][c]; if(!p) continue; p.cd-=dt;
+    if(p.t==='sun'&&p.cd<=0){ p.cd=8; G.su.push({x:(r+.5)*s,y:(GL-1-c+.4)*s,ty:(GL-1-c+.75)*s,age:0}); }
+    else if(p.t==='pea'&&p.cd<=0&&G.z.some(z=>z.r===r&&z.x>c)){ p.cd=1.4; G.pe.push({r,x:c+.6}); }
+    else if(p.t==='cherry'&&p.cd<=0){ G.z.forEach(z=>{ if(Math.abs(z.r-r)<=1&&Math.abs(z.x-(c+.5))<=1.6) z.hp-=700; }); G.g[r][c]=null; SFX.boom(); }
+  }
+  G.pe.forEach(p=>{
+    p.x+=5*dt;
+    const z=G.z.filter(z=>z.r===p.r&&z.x<=p.x+.3&&z.x>p.x-.6).sort((a,b)=>a.x-b.x)[0];
+    if(z){ z.hp-=20; p.dead=1; } else if(p.x>GL+1) p.dead=1;
+  });
+  G.pe=G.pe.filter(p=>!p.dead);
+  G.z.forEach(z=>{
+    const c=Math.floor(z.x-.1), p=c>=0&&c<GL?G.g[z.r][c]:null;
+    if(p&&p.t!=='cherry'){ p.hp-=60*dt; if(p.hp<=0) G.g[z.r][c]=null; } else z.x-=.15*dt;
+    if(z.x<.1) G.over=-1;
+  });
+  const before=G.z.length; G.z=G.z.filter(z=>z.hp>0); G.kills+=before-G.z.length;
+  G.su.forEach(u=>{ u.age+=dt; if(u.y<u.ty) u.y+=60*dt; }); G.su=G.su.filter(u=>u.age<12);
+  if(!G.over && G.spawned>=G.total && !G.z.length) G.over=1;
+  $('gprog').textContent=G.kills+' / '+G.total;
+  if(G.over){ SFX[G.over>0?'win':'lose'](); $('gmsg').textContent=G.over>0?'You held the garden!\nTap to play again':'The zombies got in!\nTap to try again'; }
+}
+function gdDraw(){
+  const G=gd, g=$('gv').getContext('2d'), s=G.cell;
+  for(let r=0;r<5;r++) for(let c=0;c<GL;c++){
+    const x=r*s, y=(GL-1-c)*s;
+    g.fillStyle=(r+c)%2?'#7cb342':'#8bc34a'; g.fillRect(x,y,s,s);
+    const p=G.g[r][c]; if(p) g.drawImage(GD_IMG[p.t],x+s*.08,y+s*.08,s*.84,s*.84);
+  }
+  g.fillStyle='#5b3a29'; g.fillRect(0,GL*s-4,5*s,4);
+  G.pe.forEach(p=>{ g.fillStyle='#4fd12a'; g.beginPath(); g.arc((p.r+.5)*s,(GL-p.x)*s,s*.09,0,7); g.fill(); });
+  G.z.forEach(z=>{ const zy=(GL-z.x-.78)*s; g.drawImage(ZS[z.k],z.r*s+s*.1,zy,s*.8,s*.93); g.fillStyle='#d33'; g.fillRect(z.r*s+s*.1,zy-3,s*.8*Math.max(0,z.hp/z.max),3); });
+  G.su.forEach(u=>{ g.fillStyle='#ffd24d'; g.strokeStyle='#f5a623'; g.lineWidth=2; g.beginPath(); g.arc(u.x,u.y,s*.26,0,7); g.fill(); g.stroke(); });
+}
+$('gcards').onclick=e=>{ const b=e.target.closest('button'); if(b&&gd){ gd.sel=b.dataset.k; gdUI(); SFX.select(); } };
+$('gv').onclick=e=>{
+  if(!gd) return; if(gd.over){ gdStart(); return; }
+  const R=e.target.getBoundingClientRect(), x=(e.clientX-R.left)*(e.target.width/R.width), y=(e.clientY-R.top)*(e.target.height/R.height);
+  const i=gd.su.findIndex(u=>Math.hypot(u.x-x,u.y-y)<gd.cell*.4);
+  if(i>=0){ gd.su.splice(i,1); gd.sun+=25; SFX.sunGet(); gdUI(); return; }
+  const r=Math.floor(x/gd.cell), c=GL-1-Math.floor(y/gd.cell), P=GD_P[gd.sel];
+  if(c<0||c>GL-1||r<0||r>4||gd.g[r][c]||gd.sun<P.cost) return;
+  gd.sun-=P.cost; gd.g[r][c]={t:gd.sel,hp:P.hp,cd:P.cd}; SFX.select(); gdUI();
+};
+$('gx').onclick=gdClose;
+$('gsi').innerHTML=GD_SVG.sun;
+addEventListener('keydown',e=>{ if(e.key==='Escape' && $('garden').classList.contains('show')){ e.stopImmediatePropagation(); gdClose(); } },true);
+
+// ---- Game modes: each one has its own menu ----
+const MS={ck:{cpu:2,side:'w',len:20,clock:0},sn:{mode:'Classic',speed:115},gd:{diff:'normal'}};
+const LOGO={
+  snake:`<svg viewBox='0 0 40 40'><path d='M10 32C10 24 28 28 28 19C28 12 20 14 16 9' stroke='#4674e9' stroke-width='7' fill='none' stroke-linecap='round'/><circle cx='14' cy='9' r='4.5' fill='#4674e9'/><circle cx='12.5' cy='8' r='1.2' fill='#fff'/><circle cx='15.5' cy='8' r='1.2' fill='#fff'/></svg>`,
+  sprout:`<svg viewBox='0 0 40 40'><path d='M20 36V20' stroke='#3d7a24' stroke-width='3' stroke-linecap='round' fill='none'/><path d='M20 22C20 12 12 8 4 9c0 9 6 14 16 13z' fill='#6fbf3c'/><path d='M20 24C20 16 27 12 36 13c0 8-7 12-16 11z' fill='#8ed14e'/></svg>`
+};
+const MODES=[
+  {id:'ck',name:'Checkers',desc:'Compulsory jumps on the long board',logo:()=>pieceSVG('D','w'),
+    opts:[['cpu','Opponent',[[1,'Easy'],[2,'Medium'],[3,'Hard'],[0,'Two players']]],['side','You play',[['w','White'],['b','Black']]],['len','Board length',[[12,'12'],[20,'20'],[30,'30'],[40,'40']]],['clock','Clock',[[0,'Off'],[5,'5 min'],[10,'10 min']]]],
+    start(){ const s=MS.ck; $('o-game').value='checkers'; $('o-cpu').value=s.cpu; $('o-side').value=s.side; $('o-len').value=s.len; $('o-clock').value=s.clock; syncSegs(); newGame(); }},
+  {id:'sn',name:'Snake',desc:'The classic, on a normal or a long board',logo:()=>LOGO.snake,
+    opts:[['mode','Board',[['Classic','Classic'],['Long','Long']]],['speed','Speed',[[150,'Chill'],[115,'Normal'],[80,'Fast']]]],
+    start(){ SN.mode=MS.sn.mode; $('smode').textContent=SN.mode; clearInterval(snTimer); snTimer=setInterval(snTick,MS.sn.speed); snOpen(); }},
+  {id:'gd',name:'Garden Defense',desc:'Hold a long, vertical lawn against the zombie horde',logo:()=>LOGO.sprout,
+    opts:[['diff','Difficulty',[['easy','Easy'],['normal','Normal'],['hard','Hard']]]],
+    start(){ gdStart(); }}
+];
+$('modes').innerHTML=MODES.map(m=>`<button class='alt mode' data-id='${m.id}'><span class='ml'>${m.logo()}</span><span class='mt2'><b>${m.name}</b><small>${m.desc}</small></span></button>`).join('');
+function openMode(id){
+  const m=MODES.find(x=>x.id===id);
+  $('mm-logo').innerHTML=m.logo(); $('mm-t').textContent=m.name; $('mm-d').textContent=m.desc;
+  $('mm-opts').innerHTML=m.opts.map(([k,l,ch])=>`<div class='opt'><label>${l}</label><div class='seg2' data-mk='${k}'>${ch.map(c=>`<button type='button' data-v='${c[0]}' class='${String(c[0])===String(MS[id][k])?'on':''}'>${c[1]}</button>`).join('')}</div></div>`).join('');
+  $('mm').dataset.id=id; $('mm').classList.add('show');
+}
+$('modes').onclick=e=>{ const b=e.target.closest('.mode'); if(b) openMode(b.dataset.id); };
+$('mm-opts').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const id=$('mm').dataset.id, k=b.parentNode.dataset.mk, ch=MODES.find(x=>x.id===id).opts.find(o=>o[0]===k)[2];
+  MS[id][k]=ch.find(c=>String(c[0])===b.dataset.v)[0];
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); SFX.select();
+};
+$('mm-go').onclick=()=>{ $('mm').classList.remove('show'); MODES.find(x=>x.id===$('mm').dataset.id).start(); };
+$('mm-back').onclick=()=>$('mm').classList.remove('show');
+$('m-play').onclick=()=>{ $('o-game').value='chess'; newGame(); };
+
 $('m-help').onclick=()=>showView('help');
 $('m-resume').onclick=()=>{ closeMenu(); cpuTurn(); };
-$('back1').onclick=$('back2').onclick=$('back3').onclick=()=>showView('main');
+$('back2').onclick=()=>showView('main');
 $('menu').addEventListener('click',e=>{ if(e.target.closest('button')) SFX.select(); });
-document.getElementById("start").onclick=newGame;
+
 newGame(); started=false; openMenu('main');
 </script>
 </body>
