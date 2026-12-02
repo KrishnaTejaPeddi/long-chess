@@ -308,6 +308,48 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
   #hud .row{order:5;margin:8px 0}
   #mini{right:auto;left:10px}
 }
+#editor{display:none;position:fixed;inset:0;z-index:36;background:linear-gradient(160deg,#2b2a27,#1b1a18);color:#f0efe9;overflow:auto}
+#editor.show{display:block;animation:fade .25s}
+.edin{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 40px}
+.edtop{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:#2b2a27;padding:8px 0;font-size:18px}
+.edtop .sp{flex:1}
+.edtop button{background:#3d3b37;color:#f0efe9;box-shadow:none;padding:8px 12px}
+#edplay{background:linear-gradient(#8fc556,#74a83e)!important;color:#fff!important;font-weight:700}
+#edmsg{min-height:20px;font-size:13px;color:#ff9a7a;margin:4px 0}
+#edpal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+#edpal button{aspect-ratio:1;padding:3px;background:rgba(255,255,255,.08);box-shadow:none;border:2px solid transparent;color:#f0efe9}
+#edpal button.on{border-color:#81b64c}
+#edpal svg{width:100%;height:100%;display:block}
+.edrow{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.edl{font-size:13px;opacity:.7;min-width:96px}
+.edrow input{flex:1;min-width:0;font:inherit;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#1b1a18;color:#f0efe9}
+.edrow>button{padding:8px 12px;font-size:13px;background:#3d3b37;color:#f0efe9;box-shadow:none}
+#editor .seg2{justify-content:flex-start;margin:0}
+#editor .seg2 button{padding:7px 12px;font-size:13px;font-weight:600;border-radius:99px;background:#3d3b37;color:#f0efe9;box-shadow:none}
+#editor .seg2 button.on{background:#81b64c;color:#fff}
+#edsaved{margin:6px 0}
+#edgrid{display:grid;grid-template-columns:repeat(8,var(--sz));grid-auto-rows:var(--sz);width:max-content;margin:14px auto 0;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pnl.stats{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.stc{background:rgba(255,255,255,.05);border-radius:12px;padding:12px;text-align:center}
+.stc b{display:block;font-size:26px}
+.stc span{opacity:.6;font-size:12px}
+.ach{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;opacity:.4}
+.ach.on{opacity:1;background:rgba(129,182,76,.18)}
+.ach .ic{width:26px;height:26px}
+.ach b{display:block;font-size:14px}
+.ach small{opacity:.7;font-size:12px}
+#evb{height:13px;position:relative}
+#evb::after{content:attr(data-t);position:absolute;right:6px;top:0;font:700 9px/13px Inter,sans-serif;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+@media (min-width:920px){
+  #evb{height:auto}
+  #evb::after{right:auto;left:0;width:100%;text-align:center;top:3px;font-size:8px;line-height:1}
+}
+#cas{display:flex;gap:6px;margin-top:6px}
+#cas:empty{display:none}
+#cas button{flex:1;padding:8px;font-size:12px;background:#2f6fb7;color:#fff}
+#hud #cas{order:4}
+#snake,#garden{background:#262522}
+.sbar{background:#262522}
 #gmsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 #smsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 .cf{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cf linear forwards}
@@ -317,17 +359,30 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 </head>
 <body>
 <h1>Long Chess</h1>
-<div id="hud"><div id="players"></div><div class="row"><div id="status" aria-live="polite"></div><button id="snd" aria-label="Sound"></button><button id="chatbtn" title="Chat" aria-label="Chat"></button><button id="hint" title="Hint" aria-label="Hint"></button><button id="undo" title="Undo" aria-label="Undo"></button><button id="again" aria-label="Menu"></button></div><div id="moves"></div><div id="rv"><button id="rv0" aria-label="First move"></button><button id="rv1" aria-label="Previous move"></button><span id="rvt">Live</span><button id="rv2" aria-label="Next move"></button><button id="rv3" aria-label="Latest move"></button><span class="sp"></span><button id="flip">Flip</button><button id="rvc">Copy</button></div><div id="acts"><button id="drawb">Draw</button><button id="resb">Resign</button></div></div>
+<div id="hud"><div id="players"></div><div class="row"><div id="status" aria-live="polite"></div><button id="snd" aria-label="Sound"></button><button id="chatbtn" title="Chat" aria-label="Chat"></button><button id="hint" title="Hint" aria-label="Hint"></button><button id="undo" title="Undo" aria-label="Undo"></button><button id="again" aria-label="Menu"></button></div><div id="moves"></div><div id="rv"><button id="rv0" aria-label="First move"></button><button id="rv1" aria-label="Previous move"></button><span id="rvt">Live</span><button id="rv2" aria-label="Next move"></button><button id="rv3" aria-label="Latest move"></button><span class="sp"></span><button id="flip">Flip</button><button id="rvc">Copy</button></div><div id="acts"><button id="drawb">Draw</button><button id="resb">Resign</button></div><div id="cas"></div></div>
 <canvas id='mini' title='Board overview'></canvas>
 <div id='promo'><div class='card'><p>Promote to</p><div id='pbtns'></div></div></div>
 <div id='bubble'></div>
 <div id='chat'><div id='clog'></div><div id='cq'></div><div class='crow'><input id='cin' maxlength='80' placeholder='Talk back…'><button id='csend'>Send</button></div></div>
+<div id='editor'><div class='edin'>
+<div class='edtop'><button id='edx' aria-label='Close'></button><b>Board editor</b><span class='sp'></span><button id='edplay'></button></div>
+<div id='edmsg'></div>
+<div id='edpal'></div>
+<div class='edrow'><span class='edl'>Side to move</span><div class='seg2' id='edturn'><button data-v='w'>White</button><button data-v='b'>Black</button></div></div>
+<div class='edrow'><span class='edl'>Board length</span><div class='seg2' id='edlen'></div></div>
+<div class='edrow'><span class='edl'>Presets</span><div class='seg2' id='edpre'></div></div>
+<div class='edrow'><button id='edclear'>Clear board</button><button id='edmir'>Mirror white to black</button></div>
+<div class='edrow'><input id='edcode' placeholder='Setup code'><button id='edcopy'>Copy</button><button id='edload'>Load</button></div>
+<div class='edrow'><input id='edname' placeholder='Name this setup'><button id='edsave'>Save</button></div>
+<div id='edsaved' class='seg2'></div>
+<div id='edgrid'></div>
+</div></div>
 <div id='mm'><div class='mbox'><div id='mm-logo'></div><h2 id='mm-t'></h2><p id='mm-d'></p><div id='mm-opts'></div><button class='big' id='mm-go'></button><button class='alt' id='mm-back'>Back</button></div></div>
 <div id='sweep'><div class='swbar'><span class='st'><i id='swfi'></i><b id='swl'>0</b></span><span class='st'><b id='swt'>0</b>s</span><b id='swmsg'></b><span class='sp'></span><button id='swm'>Dig</button><button id='swn'>New</button><button id='swx' aria-label='Close'></button></div><div id='swg'></div></div>
 <div id='garden'><div class='gbar'><span class='gs'><svg id='gsi' viewBox='0 0 24 24'></svg><b id='gsun'>150</b></span><div id='gcards'></div><b id='gprog'></b><button id='gx' aria-label='Close'></button></div><canvas id='gv'></canvas><div id='gmsg'></div></div>
 <div id='snake'><div class='sbar'><b class='st'><i id='sci'></i><span id='sc'>0</span></b><b class='st'><i id='sbi'></i><span id='sb'>0</span></b><span class='sp'></span><button id='smode'>Classic</button><button id='sx' aria-label='Close'></button></div><canvas id='sv'></canvas><div id='smsg'></div></div>
 <div id='menu'><div class='mbox'>
-<div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-draw' hidden>Offer draw</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
+<div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><button class='alt' id='m-edit'></button><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-draw' hidden>Offer draw</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
 <div id='m-help-v' hidden><h2>How to play</h2><p>Tap a piece, then tap a dot to move it. Pieces move like normal chess, but the board is 8 wide and as long as you choose, so the armies start far apart.</p><ul><li><b>Moves per turn</b> – move several times in a row.</li><li><b>Slide limit</b> – caps how far rooks, bishops and queens glide.</li><li><b>Pawn first run / speed</b> – how far pawns can walk.</li><li><b>King stride</b> – the king can step further.</li><li><b>Reinforcements</b> – a free pawn joins each army every few rounds.</li><li><b>Fog of war</b> – you only see enemies near your own pieces.</li><li><b>King race</b> – you can also win by walking your king to the far end.</li><li><b>Hidden mines</b> – stepping on one destroys your piece (kings are safe).</li><li><b>Wrap-around</b> – pieces can leave one side and appear on the other.</li><li><b>Capture bonus</b> – a capture gives you another move.</li><li><b>Clock</b> – run out of time and you lose.</li><li><b>Checkers</b> – pieces move diagonally, jumping is compulsory, reach the far end to crown a king.</li></ul><p>Castling (the king hops 2 squares toward a rook that hasn’t moved) and en passant are included; you can turn them off in Custom game.</p><button class='alt' id='back2'>Back</button></div>
 </div></div>
 <svg width='0' height='0' style='position:absolute'><defs><linearGradient id='gw' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#d2d2d2'/></linearGradient><linearGradient id='gb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6e6e6e'/><stop offset='1' stop-color='#343434'/></linearGradient></defs></svg>
@@ -361,6 +416,7 @@ function pieceSVG(t,c){
 // ---- The settings menu (built from this list) ----
 const MENU = [
   {grp:"Board",k:"game",t:"Game",h:"Chess or checkers, on the same long board",v:[["chess","Chess"],["checkers","Checkers"]],d:"chess"},
+  {k:"start",t:"Starting position",h:"Standard, or the board you built in the editor",v:[["standard","Standard"],["custom","My custom board"]],d:"standard"},
   {k:"len",   t:"Board length",     h:"How many rows long the board is",
    v:[[12,"12"],[20,"20"],[30,"30"],[40,"40"]], d:20},
   {k:"per",   t:"Moves per turn",   h:"Each side moves this many times in a row",
@@ -438,7 +494,7 @@ const other = c => c==="w" ? "b" : "w";
 const cpuColor = () => opts.cpu ? other(opts.side) : null;
 
 function newGame(){
-  readMenu(); applyLook(); try{ localStorage.setItem('longchess-opts',JSON.stringify(opts)); }catch(e){} if(opts.game==="checkers") Object.assign(opts,{reinf:0,army:"std",race:0,king:1,special:0,combo:0,wrap:0}); W = opts.len;
+  readMenu(); applyLook(); try{ localStorage.setItem('longchess-opts',JSON.stringify(opts)); }catch(e){} if(opts.game==="checkers") Object.assign(opts,{reinf:0,army:"std",race:0,king:1,special:0,combo:0,wrap:0}); W = (opts.start==="custom" && custom && opts.game!=="checkers") ? custom.W : opts.len;
   board = Array.from({length:H}, () => Array(W).fill(null));
   for(let r=0;r<H;r++){
     board[r][0]   = {t:BACK[r], c:"w"};
@@ -463,6 +519,7 @@ function newGame(){
   }
   turn="w"; left=opts.per; sel=null; legal=[]; over=false; winner=null; gid++;
   lastMove=null; caps={w:[],b:[]}; hist=[]; introPending=true; animPending=false; round=0; spawned=[]; SFX.setup();
+  if(opts.start==="custom" && custom && opts.game!=="checkers") applyCustom();
   closeMenu(); started=true;
   draw(); cpuTurn();
 }
@@ -516,7 +573,7 @@ function applyMove(b,r,c,rr,cc){
   if(p.t==="P" && rr!==r && !nb[rr][cc]) nb[rr][cc-(p.c==="w"?1:-1)]=null;   // en passant
   if(p.t==="K" && cc===c && Math.abs(rr-r)===2 && opts.special && opts.king===1 && !b[r][c].mv){   // castling
     const d=Math.sign(rr-r); let x=r+d; while(inside(x,c) && !nb[x][c]) x+=d;
-    if(inside(x,c) && nb[x][c].t==="R"){ nb[r+d][c]={...nb[x][c],mv:true}; nb[x][c]=null; }
+    if(inside(x,c) && nb[x][c].t==="R"){ nb[r+d][c]={...nb[x][c],mv:true}; nb[x][c]=null; p.cs=true; }
   }
   nb[rr][cc]=p; nb[r][c]=null; return nb;
 }
@@ -629,6 +686,7 @@ function score(b,color){
     const prog = p.c==="w" ? c : W-1-c;           // how far it has marched
     let v = VAL[p.t] + (p.t==="K" ? (opts.race===1?0.3:0) : (p.t==="P"||p.t==="M") ? 0.12 : 0.02)*prog;
     if(p.t==="K" && opts.race===1 && prog===W-1) v+=1000;
+    if(p.t==="K" && p.cs) v+=.5;   // a castled king is safer, so the CPU now likes to castle
     s += p.c===color ? v : -v;
   }
   return s;
@@ -754,10 +812,10 @@ function draw(){
     document.getElementById('ot').textContent=endTitle;
     document.getElementById('os').textContent=endSub;
   }
-    const tg=[W+' rows']; if(opts.game==='checkers') tg.unshift('checkers'); if(opts.per>1) tg.push(opts.per+' moves/turn'); if(opts.range) tg.push('slide ≤ '+opts.range); if(opts.sprint!==2) tg.push('pawn run '+opts.sprint); if(opts.pspeed>1) tg.push('fast pawns'); if(opts.king>1) tg.push('king stride '+opts.king); if(opts.fog) tg.push('fog'); if(opts.reinf) tg.push('reinforcements'); if(opts.race) tg.push(opts.race===2?'king of the hill':'king race'); if(opts.army!=='std') tg.push({horde:'pawn horde',cav:'cavalry',queens:'two queens'}[opts.army]); if(opts.combo) tg.push('capture bonus'); if(opts.mines) tg.push('mines'); if(opts.wrap) tg.push('tube'); if(opts.clock) tg.push(opts.clock+' min');
+    const tg=[W+' rows']; if(opts.game==='checkers') tg.unshift('checkers'); if(opts.start==='custom'&&opts.game!=='checkers') tg.unshift('custom board'); if(opts.per>1) tg.push(opts.per+' moves/turn'); if(opts.range) tg.push('slide ≤ '+opts.range); if(opts.sprint!==2) tg.push('pawn run '+opts.sprint); if(opts.pspeed>1) tg.push('fast pawns'); if(opts.king>1) tg.push('king stride '+opts.king); if(opts.fog) tg.push('fog'); if(opts.reinf) tg.push('reinforcements'); if(opts.race) tg.push(opts.race===2?'king of the hill':'king race'); if(opts.army!=='std') tg.push({horde:'pawn horde',cav:'cavalry',queens:'two queens'}[opts.army]); if(opts.combo) tg.push('capture bonus'); if(opts.mines) tg.push('mines'); if(opts.wrap) tg.push('tube'); if(opts.clock) tg.push(opts.clock+' min');
   $('tags').innerHTML=tg.map(t=>'<span>'+t+'</span>').join('');
-  $('evb').firstElementChild.style.setProperty('--e',(50+50*Math.tanh(score(board,'w')/8))+'%');   // evaluation bar
-  rvUpdate(); mini(); annDraw();
+  evUpdate();   // evaluation bar
+  rvUpdate(); mini(); annDraw(); castleUI();
   if(over){ $('ost').textContent=hist.length+' moves · '+(caps.w.length+caps.b.length)+' captures'; $('oi').innerHTML=winner?pieceSVG('K',winner):pieceSVG('K','w')+pieceSVG('K','b'); }
   if(over && !shownEnd && winner && (!opts.cpu||winner===opts.side)) confetti();
   if(over && !shownEnd) onEnd();
@@ -864,7 +922,7 @@ syncSegs();
   groups.forEach((g,i)=>{
     const t=document.createElement('button'), pnl=document.createElement('div');
     t.type='button'; t.textContent=g.name; t.className=i?'':'on'; pnl.className='pnl'+(i?'':' on');
-    g.items.forEach(x=>{ if(x.querySelector('#o-game')) x.hidden=true; pnl.appendChild(x); });
+    g.items.forEach(x=>{ if(x.querySelector('#o-game')||x.querySelector('#o-start')) x.hidden=true; pnl.appendChild(x); });
     t.onclick=()=>{ bar.querySelectorAll('button').forEach(b=>b.classList.remove('on')); t.classList.add('on'); box.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on')); pnl.classList.add('on'); };
     bar.appendChild(t); box.appendChild(pnl);
   });
@@ -944,14 +1002,14 @@ Object.assign(SFX,{
 });
 
 // ---- Snake (Google-style) ----
-const SN={cfgs:{Classic:[17,15],Long:[8,28]},mode:'Classic'};
+const SN={cfgs:{Classic:[8,16],Long:[8,32]},mode:'Classic'};
 let sn=null;
 function snBest(){ try{ return +localStorage.getItem('longchess-snake-'+SN.mode)||0; }catch(e){ return 0; } }
 function snSize(){ const [c,r]=SN.cfgs[SN.mode], cv=$('sv'), cell=Math.floor(Math.min(Math.min(innerWidth-16,640)/c,(innerHeight-120)/r)); cv.width=c*cell; cv.height=r*cell; return cell; }
 function snApple(){ let a; do{ a=[Math.floor(Math.random()*sn.C),Math.floor(Math.random()*sn.R)]; }while(sn.body.some(s=>s[0]===a[0]&&s[1]===a[1])); sn.apple=a; }
 function snStart(){
-  const [C,R]=SN.cfgs[SN.mode], cell=snSize(), vert=R>C, hx=vert?Math.floor(C/2):Math.floor(C/4), hy=vert?Math.floor(R/4):Math.floor(R/2);
-  sn={C,R,cell,body:[0,1,2].map(i=>vert?[hx,hy-i]:[hx-i,hy]),dir:vert?[0,1]:[1,0],q:[],apple:null,score:0,run:false,dead:false};
+  const [C,R]=SN.cfgs[SN.mode], cell=snSize(), vert=R>C, hx=vert?Math.floor(C/2):Math.floor(C/4), hy=vert?R-4:Math.floor(R/2);
+  sn={C,R,cell,body:[0,1,2].map(i=>vert?[hx,hy+i]:[hx-i,hy]),dir:vert?[0,-1]:[1,0],q:[],apple:null,score:0,run:false,dead:false};
   snApple(); $('sc').textContent='0'; $('sb').textContent=snBest(); $('smsg').textContent='Swipe or press an arrow key to start'; snDraw();
 }
 function snDir(d){
@@ -975,8 +1033,9 @@ function snTick(){
   snDraw();
 }
 function snDraw(){
-  const g=$('sv').getContext('2d'), s=sn.cell;
-  for(let x=0;x<sn.C;x++) for(let y=0;y<sn.R;y++){ g.fillStyle=(x+y)%2?'#a2d149':'#aad751'; g.fillRect(x*s,y*s,s,s); }
+  const g=$('sv').getContext('2d'), s=sn.cell, T=THEMES[$('o-theme').value];
+  for(let x=0;x<sn.C;x++) for(let y=0;y<sn.R;y++){ g.fillStyle=(x+sn.R-1-y)%2?T[1]:T[0]; g.fillRect(x*s,y*s,s,s); }
+  boardLabels(g,sn.C,sn.R,s,T);
   const [ax,ay]=sn.apple; g.fillStyle='#e7471d'; g.beginPath(); g.arc((ax+.5)*s,(ay+.55)*s,s*.38,0,7); g.fill();
   g.fillStyle='#578a34'; g.fillRect((ax+.5)*s-1,(ay+.08)*s,3,s*.22);
   g.strokeStyle='#4674e9'; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=s*.72; g.beginPath();
@@ -1104,9 +1163,9 @@ const ZS=[0,1,2,3,4].map(k=>svgImg(24,28,`<rect x='6' y='16' width='12' height='
 const GL=12;   // the lawn is 5 lanes wide and 12 squares long, with the house at the bottom
 let gd=null, gdRaf=0, gdLast=0;
 function gdStart(){
-  const cv=$('gv'), cell=Math.floor(Math.min((innerWidth-16)/5,(innerHeight-130)/GL,84)); cv.width=5*cell; cv.height=GL*cell;
-  const n={easy:14,normal:24,hard:36}[MS.gd.diff];
-  gd={cell,sun:150,g:Array.from({length:5},()=>Array(GL).fill(null)),z:[],pe:[],su:[],sky:4,spawned:0,total:n,next:10,kills:0,sel:'pea',over:0,mow:[1,1,1,1,1],mv:[],mul:{easy:.8,normal:1,hard:1.25}[MS.gd.diff]};
+  const cv=$('gv'), cell=Math.floor(Math.min((innerWidth-16)/8,(innerHeight-130)/GL,84)); cv.width=8*cell; cv.height=GL*cell;
+  const n={easy:20,normal:34,hard:50}[MS.gd.diff];
+  gd={cell,sun:150,g:Array.from({length:8},()=>Array(GL).fill(null)),z:[],pe:[],su:[],sky:4,spawned:0,total:n,next:10,kills:0,sel:'pea',over:0,mow:[1,1,1,1,1,1,1,1],mv:[],mul:{easy:.8,normal:1,hard:1.25}[MS.gd.diff]};
   $('gmsg').textContent=''; gdUI(); $('garden').classList.add('show');
   cancelAnimationFrame(gdRaf); gdLast=performance.now(); gdRaf=requestAnimationFrame(gdLoop);
 }
@@ -1123,19 +1182,19 @@ function gdLoop(now){
 }
 function gdStep(dt){
   const G=gd, s=G.cell;
-  G.sky-=dt; if(G.sky<=0){ G.sky=8+Math.random()*4; G.su.push({x:(.5+Math.random()*4)*s,y:-20,ty:(.6+Math.random()*(GL-1.5))*s,age:0}); }
+  G.sky-=dt; if(G.sky<=0){ G.sky=8+Math.random()*4; G.su.push({x:(.5+Math.random()*7)*s,y:-20,ty:(.6+Math.random()*(GL-1.5))*s,age:0}); }
   if(!G.wave && G.spawned>=Math.floor(G.total*.5)){   // a huge wave
     G.wave=1; G.banner=3; $('gmsg').textContent='A huge wave is coming!'; SFX.horn();
-    for(let i=0;i<6;i++) G.z.push({r:i%5,x:GL+.2+i*.9,hp:200*G.mul,max:200*G.mul,k:0,spd:1});
+    for(let i=0;i<8;i++) G.z.push({r:i%8,x:GL+.2+i*.9,hp:200*G.mul,max:200*G.mul,k:0,spd:1});
   }
   if(G.banner>0){ G.banner-=dt; if(G.banner<=0 && !G.over) $('gmsg').textContent=''; }
   G.next-=dt;
   if(G.spawned<G.total && G.next<=0){
     G.next=Math.max(2.5,11-G.spawned*.35); G.spawned++;
     const q=Math.random(), k=G.spawned>22&&q<.12?4:G.spawned>6&&q>.8?3:G.spawned>18&&q<.25?2:G.spawned>10&&q<.5?1:0, hp=[200,360,650,120,1000][k]*G.mul;
-    G.z.push({r:Math.floor(Math.random()*5),x:GL+.2,hp,max:hp,k,spd:[1,1,1,1.8,.7][k]});
+    G.z.push({r:Math.floor(Math.random()*8),x:GL+.2,hp,max:hp,k,spd:[1,1,1,1.8,.7][k]});
   }
-  for(let r=0;r<5;r++) for(let c=0;c<GL;c++){
+  for(let r=0;r<8;r++) for(let c=0;c<GL;c++){
     const p=G.g[r][c]; if(!p) continue; p.cd-=dt;
     if(p.t==='sun'&&p.cd<=0){ p.cd=8; G.su.push({x:(r+.5)*s,y:(GL-1-c+.4)*s,ty:(GL-1-c+.75)*s,age:0}); }
     else if((p.t==='pea'||p.t==='snow')&&p.cd<=0&&G.z.some(z=>z.r===r&&z.x>c)){ p.cd=1.4; G.pe.push({r,x:c+.6,ice:p.t==='snow'}); }
@@ -1158,17 +1217,18 @@ function gdStep(dt){
   const before=G.z.length; G.z=G.z.filter(z=>z.hp>0); G.kills+=before-G.z.length;
   G.su.forEach(u=>{ u.age+=dt; if(u.y<u.ty) u.y+=60*dt; }); G.su=G.su.filter(u=>u.age<12);
   if(!G.over && G.spawned>=G.total && !G.z.length) G.over=1;
-  $('gprog').textContent=G.kills+' / '+(G.total+(G.wave?6:0));
+  $('gprog').textContent=G.kills+' / '+(G.total+(G.wave?8:0));
   if(G.over){ SFX[G.over>0?'win':'lose'](); $('gmsg').textContent=G.over>0?'You held the garden!\nTap to play again':'The zombies got in!\nTap to try again'; }
 }
 function gdDraw(){
-  const G=gd, g=$('gv').getContext('2d'), s=G.cell;
-  for(let r=0;r<5;r++) for(let c=0;c<GL;c++){
+  const G=gd, g=$('gv').getContext('2d'), s=G.cell, T=THEMES[$('o-theme').value];
+  for(let r=0;r<8;r++) for(let c=0;c<GL;c++){
     const x=r*s, y=(GL-1-c)*s;
-    g.fillStyle=(r+c)%2?'#7cb342':'#8bc34a'; g.fillRect(x,y,s,s);
+    g.fillStyle=(r+c)%2?T[1]:T[0]; g.fillRect(x,y,s,s);
     const p=G.g[r][c]; if(p) g.drawImage(GD_IMG[p.t],x+s*.08,y+s*.08,s*.84,s*.84);
   }
-  g.fillStyle='#5b3a29'; g.fillRect(0,GL*s-4,5*s,4);
+  boardLabels(g,8,GL,s,T);
+  g.fillStyle='#5b3a29'; g.fillRect(0,GL*s-4,8*s,4);
   G.pe.forEach(p=>{ g.fillStyle=p.ice?'#7fd8ff':'#4fd12a'; g.beginPath(); g.arc((p.r+.5)*s,(GL-p.x)*s,s*.09,0,7); g.fill(); });
   G.z.forEach(z=>{ const zy=(GL-z.x-.78)*s; g.drawImage(ZS[z.k],z.r*s+s*.1,zy,s*.8,s*.93); g.fillStyle='#d33'; g.fillRect(z.r*s+s*.1,zy-3,s*.8*Math.max(0,z.hp/z.max),3); });
   G.mow.forEach((a,r)=>{ if(a){ g.fillStyle='#c0392b'; g.fillRect(r*s+s*.15,(GL-.65)*s,s*.7,s*.45); } });
@@ -1182,7 +1242,7 @@ $('gv').onclick=e=>{
   const i=gd.su.findIndex(u=>Math.hypot(u.x-x,u.y-y)<gd.cell*.4);
   if(i>=0){ gd.su.splice(i,1); gd.sun+=25; SFX.sunGet(); gdUI(); return; }
   const r=Math.floor(x/gd.cell), c=GL-1-Math.floor(y/gd.cell), P=GD_P[gd.sel];
-  if(c<0||c>GL-1||r<0||r>4||gd.g[r][c]||gd.sun<P.cost) return;
+  if(c<0||c>GL-1||r<0||r>7||gd.g[r][c]||gd.sun<P.cost) return;
   gd.sun-=P.cost; gd.g[r][c]={t:gd.sel,hp:P.hp,cd:P.cd}; SFX.select(); gdUI();
 };
 $('gx').onclick=gdClose;
@@ -1199,10 +1259,10 @@ const MODES=[
   {id:'ck',name:'Checkers',desc:'Compulsory jumps on the long board',logo:()=>pieceSVG('D','w'),
     opts:[['cpu','Opponent',[[1,'Easy'],[2,'Medium'],[3,'Hard'],[0,'Two players']]],['side','You play',[['w','White'],['b','Black']]],['len','Board length',[[12,'12'],[20,'20'],[30,'30'],[40,'40']]],['clock','Clock',[[0,'Off'],[5,'5 min'],[10,'10 min']]]],
     start(){ const s=MS.ck; $('o-game').value='checkers'; $('o-cpu').value=s.cpu; $('o-side').value=s.side; $('o-len').value=s.len; $('o-clock').value=s.clock; syncSegs(); newGame(); }},
-  {id:'sn',name:'Snake',desc:'The classic, on a normal or a long board',logo:()=>LOGO.snake,
-    opts:[['mode','Board',[['Classic','Classic'],['Long','Long']]],['speed','Speed',[[150,'Chill'],[115,'Normal'],[80,'Fast']]]],
+  {id:'sn',name:'Snake',desc:'Snake on the long chess board',logo:()=>LOGO.snake,
+    opts:[['mode','Board',[['Classic','Short (8x16)'],['Long','Long (8x32)']]],['speed','Speed',[[150,'Chill'],[115,'Normal'],[80,'Fast']]]],
     start(){ SN.mode=MS.sn.mode; $('smode').textContent=SN.mode; clearInterval(snTimer); snTimer=setInterval(snTick,MS.sn.speed); snOpen(); }},
-  {id:'gd',name:'Garden Defense',desc:'Hold a long, vertical lawn against the zombie horde',logo:()=>LOGO.sprout,
+  {id:'gd',name:'Garden Defense',desc:'Defend the long chess board from the zombie horde',logo:()=>LOGO.sprout,
     opts:[['diff','Difficulty',[['easy','Easy'],['normal','Normal'],['hard','Hard']]]],
     start(){ gdStart(); }}
 ];
@@ -1222,7 +1282,7 @@ $('mm-opts').onclick=e=>{
 };
 $('mm-go').onclick=()=>{ $('mm').classList.remove('show'); MODES.find(x=>x.id===$('mm').dataset.id).start(); };
 $('mm-back').onclick=()=>$('mm').classList.remove('show');
-$('m-play').onclick=()=>{ $('o-game').value='chess'; newGame(); };
+$('m-play').onclick=()=>{ $('o-game').value='chess'; $('o-start').value='standard'; newGame(); };
 
 // ---- More icons, chess hints ----
 Object.assign(ICONS,{
@@ -1484,6 +1544,228 @@ BD.addEventListener('mouseup',e=>{
   if(i>=0) ann.splice(i,1); else ann.push(same(a,to)?{a}:{a,b:to});
   annDraw();
 });
+
+// ================= Board editor: build your own starting position =================
+let custom=null, ed=null;
+Object.assign(ICONS,{ edit:`<path d='M4 20h4L19 9l-4-4L4 16z'/>` });
+$('m-edit').innerHTML=ic('edit')+' Board editor'; $('edx').innerHTML=ic('close'); $('edplay').innerHTML=ic('play')+' Play this position';
+const blank=n=>Array.from({length:H},()=>Array(n).fill(null));
+const stdGrid=n=>{ const g=blank(n); for(let r=0;r<H;r++){ g[r][0]={t:BACK[r],c:'w'}; g[r][1]={t:'P',c:'w'}; g[r][n-1]={t:BACK[r],c:'b'}; g[r][n-2]={t:'P',c:'b'}; } return g; };
+const half=(n,list)=>{ const g=blank(n); list.forEach(([t,r,c])=>{ g[r][c]={t,c:'w'}; g[r][n-1-c]={t,c:'b'}; }); return g; };
+const col8=(t,c)=>Array.from({length:H},(_,r)=>[t,r,c]);
+const SETUPS={
+  'Standard':stdGrid,
+  'Knight Rush':n=>half(n,[['K',4,0],...col8('N',1)]),
+  'Pawn Wall':n=>half(n,[['K',4,0],...col8('P',1),...col8('P',2)]),
+  'Double Rooks':n=>half(n,[['K',4,0],['R',0,0],['R',7,0],...col8('P',1)]),
+  'Queen Duel':n=>half(n,[['K',4,0],['Q',3,0],...col8('P',1).filter(x=>x[1]%2)]),
+  'Random Mirror':n=>{ const L=[['K',4,0]]; for(let r=0;r<H;r++) for(let c=0;c<3;c++) if((r!==4||c)&&Math.random()<.45){ const set=r===4?'PPNB':'PPNBRQ'; L.push([set[Math.floor(Math.random()*set.length)],r,c]); } return half(n,L); },
+  'K+Q vs K':n=>{ const g=blank(n), m=Math.floor(n/2); g[3][m-2]={t:'K',c:'w'}; g[5][m-3]={t:'Q',c:'w'}; g[3][m+2]={t:'K',c:'b'}; return g; },
+  'K+R vs K':n=>{ const g=blank(n), m=Math.floor(n/2); g[3][m-2]={t:'K',c:'w'}; g[0][m-3]={t:'R',c:'w'}; g[4][m+2]={t:'K',c:'b'}; return g; }
+};
+// A setup as text: length|side|one line per file (capital = white, small = black, dot = empty)
+const enc=(g,n,t)=>n+'|'+t+'|'+g.map(r=>r.map(p=>p?(p.c==='w'?p.t:p.t.toLowerCase()):'.').join('')).join('/');
+function dec(s){
+  try{
+    const [n,t,rows]=s.trim().split('|'), N=+n, R=rows.split('/');
+    if(![12,20,30,40].includes(N)||(t!=='w'&&t!=='b')||R.length!==H) return null;
+    const g=R.map(row=>{ if(row.length!==N) throw 0; return [...row].map(ch=>ch==='.'?null:{t:ch.toUpperCase(),c:ch===ch.toUpperCase()?'w':'b'}); });
+    if(g.some(row=>row.some(p=>p&&!'KQRBNP'.includes(p.t)))) return null;
+    return {W:N,turn:t,grid:g};
+  }catch(e){ return null; }
+}
+try{ const d=dec(localStorage.getItem('longchess-custom')||''); if(d) custom=d; }catch(e){}
+function applyCustom(){ board=custom.grid.map(r=>r.map(p=>p&&{t:p.t,c:p.c})); turn=custom.turn; ep=null; }
+function edCheck(){
+  let wk=0, bk=0; ed.grid.forEach(row=>row.forEach(p=>{ if(p&&p.t==='K'){ if(p.c==='w') wk++; else bk++; } }));
+  if(wk!==1||bk!==1) return 'Each side needs exactly one king.';
+  const oldW=W; W=ed.W; const bad=inCheck(ed.grid,ed.turn==='w'?'b':'w'); W=oldW;
+  return bad?'The side not to move is in check, so this position is illegal.':'';
+}
+function edPal(){
+  $('edpal').innerHTML=['w','b'].map(c=>['K','Q','R','B','N','P'].map(t=>`<button data-k='${c+t}' class='${ed.tool===c+t?'on':''}'>${pieceSVG(t,c)}</button>`).join('')).join('')+`<button data-k='x' class='${ed.tool==='x'?'on':''}' aria-label='Eraser'>${ic('close')}</button>`;
+}
+function edRefresh(){
+  const n=ed.W;
+  $('edgrid').innerHTML=Array.from({length:n},(_,dr)=>{ const c=n-1-dr; return Array.from({length:H},(_,r)=>{ const p=ed.grid[r][c];
+    return `<div class='sq ${(r+c)%2?'d':'l'}' data-r='${r}' data-c='${c}'>${p?`<span>${pieceSVG(p.t,p.c)}</span>`:''}${r===0?`<i class='rk'>${c+1}</i>`:''}${c===0?`<b class='fl'>${'abcdefgh'[r]}</b>`:''}</div>`; }).join(''); }).join('');
+  $('edcode').value=enc(ed.grid,n,ed.turn);
+  $('edmsg').textContent=edCheck();
+  $('edturn').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===ed.turn));
+  $('edlen').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
+}
+function edPlace(r,c){
+  const g=ed.grid, t=ed.tool, cur=g[r][c];
+  if(t==='x') g[r][c]=null;
+  else{
+    const col=t[0], pt=t[1];
+    if(pt==='P'&&((col==='w'&&c===ed.W-1)||(col==='b'&&c===0))){ $('edmsg').textContent='A pawn cannot start on its promotion row.'; return; }
+    if(cur&&cur.t===pt&&cur.c===col) g[r][c]=null;
+    else{ if(pt==='K') for(let y=0;y<H;y++) for(let x=0;x<ed.W;x++) if(g[y][x]&&g[y][x].t==='K'&&g[y][x].c===col) g[y][x]=null; g[r][c]={t:pt,c:col}; }
+  }
+  edRefresh();
+}
+function edResize(n){
+  if(n===ed.W) return; const g=blank(n);
+  for(let r=0;r<H;r++) for(let c=0;c<ed.W;c++){ const p=ed.grid[r][c]; if(!p) continue; const c2=c<ed.W/2?c:c+(n-ed.W); if(c2>=0&&c2<n&&!g[r][c2]) g[r][c2]=p; }
+  ed.W=n; ed.grid=g; edRefresh();
+}
+function edMirror(){
+  const g=ed.grid, n=ed.W;
+  for(let y=0;y<H;y++) for(let x=0;x<n;x++) if(g[y][x]&&g[y][x].c==='b') g[y][x]=null;
+  for(let y=0;y<H;y++) for(let x=0;x<n;x++){ const p=g[y][x]; if(p&&p.c==='w'&&!g[y][n-1-x]) g[y][n-1-x]={t:p.t,c:'b'}; }
+  edRefresh();
+}
+function openEditor(){
+  const n=+$('o-len').value, base=custom||{W:n,turn:'w',grid:stdGrid(n)};
+  ed={W:base.W,turn:base.turn,grid:base.grid.map(r=>r.map(p=>p&&{...p})),tool:'wP'};
+  $('edlen').innerHTML=[12,20,30,40].map(k=>`<button data-v='${k}'>${k}</button>`).join('');
+  $('edpre').innerHTML=Object.keys(SETUPS).map(k=>`<button>${k}</button>`).join('');
+  $('editor').classList.add('show'); $('editor').scrollTop=0; edPal(); edSaved(); edRefresh();
+}
+function edPlay(){
+  const m=edCheck(); if(m){ $('edmsg').textContent=m; return; }
+  custom={W:ed.W,turn:ed.turn,grid:ed.grid.map(r=>r.map(p=>p&&{...p}))};
+  try{ localStorage.setItem('longchess-custom',enc(custom.grid,custom.W,custom.turn)); }catch(e){}
+  $('o-len').value=ed.W; $('o-start').value='custom'; $('o-game').value='chess'; syncSegs();
+  $('editor').classList.remove('show'); newGame();
+}
+const SV='longchess-setups', svGet=()=>{ try{ return JSON.parse(localStorage.getItem(SV)||'[]'); }catch(e){ return []; } };
+function edSaved(){ $('edsaved').innerHTML=svGet().map((s,i)=>`<button data-i='${i}'>${s.n}</button><button data-d='${i}' aria-label='Delete'>\u00d7</button>`).join(''); }
+$('m-edit').onclick=openEditor;
+$('edx').onclick=()=>$('editor').classList.remove('show');
+$('edplay').onclick=edPlay;
+$('edpal').onclick=e=>{ const b=e.target.closest('button'); if(b){ ed.tool=b.dataset.k; edPal(); } };
+$('edgrid').onclick=e=>{ const q=e.target.closest('.sq'); if(q) edPlace(+q.dataset.r,+q.dataset.c); };
+$('edturn').onclick=e=>{ const b=e.target.closest('button'); if(b){ ed.turn=b.dataset.v; edRefresh(); } };
+$('edlen').onclick=e=>{ const b=e.target.closest('button'); if(b) edResize(+b.dataset.v); };
+$('edpre').onclick=e=>{ const b=e.target.closest('button'); if(b){ ed.grid=SETUPS[b.textContent](ed.W); edRefresh(); } };
+$('edclear').onclick=()=>{ ed.grid=blank(ed.W); edRefresh(); };
+$('edmir').onclick=edMirror;
+$('edcopy').onclick=()=>{ try{ navigator.clipboard.writeText($('edcode').value); }catch(e){} $('edcopy').textContent='Copied'; setTimeout(()=>{ $('edcopy').textContent='Copy'; },1200); };
+$('edload').onclick=()=>{ const d=dec($('edcode').value); if(!d){ $('edmsg').textContent='That setup code is not valid.'; return; } ed.W=d.W; ed.turn=d.turn; ed.grid=d.grid; edRefresh(); };
+$('edsave').onclick=()=>{
+  const n=$('edname').value.replace(/[<>&"']/g,'').trim().slice(0,24)||('Setup '+(svGet().length+1)), a=svGet();
+  a.push({n,code:enc(ed.grid,ed.W,ed.turn)}); try{ localStorage.setItem(SV,JSON.stringify(a.slice(-12))); }catch(e){}
+  $('edname').value=''; edSaved();
+};
+$('edsaved').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; const a=svGet();
+  if(b.dataset.d){ a.splice(+b.dataset.d,1); try{ localStorage.setItem(SV,JSON.stringify(a)); }catch(x){} edSaved(); }
+  else{ const d=dec(a[+b.dataset.i].code); if(d){ ed.W=d.W; ed.turn=d.turn; ed.grid=d.grid; edRefresh(); } }
+};
+addEventListener('keydown',e=>{ if(e.key==='Escape' && $('editor').classList.contains('show')){ e.stopImmediatePropagation(); $('editor').classList.remove('show'); } },true);
+
+// ================= Stats and achievements =================
+const STK='longchess-stats', stDef=()=>({games:0,w:0,l:0,d:0,streak:0,best:0,lv:{1:0,2:0,3:0},rows:0,fast:0,caps:0,promos:0});
+const stGet=()=>{ try{ return Object.assign(stDef(),JSON.parse(localStorage.getItem(STK)||'{}')); }catch(e){ return stDef(); } };
+const ACH=[
+  ['First win','Win a game against the CPU',s=>s.w>=1],
+  ['Hat trick','Win 3 games in a row',s=>s.best>=3],
+  ['Easy does it','Beat the Easy CPU',s=>s.lv[1]>=1],
+  ['Getting serious','Beat the Medium CPU',s=>s.lv[2]>=1],
+  ['Giant slayer','Beat the Hard CPU',s=>s.lv[3]>=1],
+  ['Marathon','Win on a 40-row board',s=>s.rows>=40],
+  ['Quick draw','Win in 30 moves or fewer',s=>s.fast>0&&s.fast<=60],
+  ['Collector','Capture 100 pieces in total',s=>s.caps>=100],
+  ['Queen maker','Promote 5 pawns',s=>s.promos>=5]
+];
+function track(){
+  if(!opts.cpu) return;
+  const s=stGet(), won=winner===opts.side;
+  s.games++;
+  if(!winner) s.d++;
+  else if(won){ s.w++; s.streak++; s.best=Math.max(s.best,s.streak); s.lv[opts.cpu]=(s.lv[opts.cpu]||0)+1; s.rows=Math.max(s.rows,W); if(!s.fast||plies.length<s.fast) s.fast=plies.length; }
+  else{ s.l++; s.streak=0; }
+  s.caps+=caps[opts.side].length; s.promos+=plies.filter(p=>p.c===opts.side&&p.n.includes('=')).length;
+  try{ localStorage.setItem(STK,JSON.stringify(s)); }catch(e){}
+}
+function stRender(){
+  const s=stGet();
+  $('stats').innerHTML=[[s.w,'Wins'],[s.l,'Losses'],[s.d,'Draws'],[s.best,'Best streak']].map(x=>`<div class='stc'><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')
+    +ACH.map(a=>`<div class='ach${a[2](s)?' on':''}'>${ic('trophy')}<span><b>${a[0]}</b><small>${a[1]}</small></span></div>`).join('');
+}
+const _onEnd=onEnd; onEnd=function(){ _onEnd(); track(); stRender(); };
+(function(){
+  const box=$('opts'), bar=box.querySelector('.tabs'), t=document.createElement('button'), pnl=document.createElement('div');
+  t.type='button'; t.textContent='Stats'; pnl.className='pnl stats'; pnl.id='stats';
+  t.onclick=()=>{ bar.querySelectorAll('button').forEach(b=>b.classList.remove('on')); t.classList.add('on'); box.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on')); pnl.classList.add('on'); stRender(); };
+  bar.appendChild(t); box.appendChild(pnl); stRender();
+})();
+
+// ================= Evaluation bar that understands the position =================
+// It looks for checkmate in one for the side to move, then looks two moves ahead (with captures)
+// so hanging pieces and trades are counted. Results are remembered so each position is only studied once.
+const evCache=new Map(); let evTimer=0, evNodes=0;
+function hasLegal(b,color){ for(let r=0;r<H;r++) for(let c=0;c<W;c++){ const p=b[r][c]; if(p&&p.c===color&&legalMoves(b,r,c).length) return true; } return false; }
+function mateIn1(b,color){
+  if(opts.game==='checkers') return false;
+  const opp=other(color);
+  for(const m of listMoves(b,color,true)){
+    const nb=applyMove(b,m[0],m[1],m[2],m[3]);
+    if(inCheck(nb,opp)&&!hasLegal(nb,opp)) return true;
+  }
+  return false;
+}
+function evSearch(b,color,d,alpha,beta){
+  if(++evNodes>20000) return score(b,color);
+  const opp=color==='w'?'b':'w';
+  let ms=listMoves(b,color,false), best;
+  if(d<=0){ best=score(b,color); if(best>=beta||d<=-3) return best; if(best>alpha) alpha=best; ms=ms.filter(m=>b[m[2]][m[3]]); }   // only captures at the end of the search
+  else{ best=-9999; if(!ms.length) return 0; }
+  ms.sort((x,y)=>{ const a=b[x[2]][x[3]], c=b[y[2]][y[3]]; return (c?VAL[c.t]:0)-(a?VAL[a.t]:0); });
+  for(const m of ms){
+    const t=b[m[2]][m[3]];
+    if(t&&t.t==='K') return 1000+d;
+    const v=-evSearch(applyMove(b,m[0],m[1],m[2],m[3]),opp,d-1,-beta,-alpha);
+    if(v>best){ best=v; if(v>alpha) alpha=v; if(alpha>=beta) break; }
+  }
+  return best;
+}
+function evShow(w){
+  const el=$('evb'), mate=Math.abs(w)>=900, e=mate?Math.sign(w):Math.tanh(w/6);
+  el.firstElementChild.style.setProperty('--e',(50+50*e)+'%');
+  el.dataset.t = (over&&!rvLive) ? (winner==='w'?'1-0':winner==='b'?'0-1':'½') : mate ? (w>0?'M1':'-M1') : (w>=0?'+':'')+w.toFixed(1);
+  el.title='Evaluation '+el.dataset.t;
+  el.style.visibility=(opts.fog&&opts.cpu)?'hidden':'visible';
+}
+function evUpdate(){
+  if(over&&!rvLive){ evShow(winner==='w'?1000:winner==='b'?-1000:0); return; }
+  const key=pk(board,turn)+opts.game, hit=evCache.get(key);
+  if(hit!==undefined){ evShow(hit); return; }
+  evShow(score(board,'w'));   // quick first guess, then the real answer a moment later
+  clearTimeout(evTimer);
+  evTimer=setTimeout(()=>{
+    if(key!==pk(board,turn)+opts.game) return;
+    let w;
+    if(mateIn1(board,turn)) w=(turn==='w'?1:-1)*1000;
+    else{ evNodes=0; const v=evSearch(board,turn,2,-9999,9999); w=turn==='w'?v:-v; }
+    if(evCache.size>400) evCache.clear();
+    evCache.set(key,w); evShow(w);
+  },40);
+}
+
+// ---- Castling buttons, and chess-board labels shared by Snake and Garden Defense ----
+function castleUI(){
+  let h='';
+  if(started&&!over&&!rvLive&&opts.game!=='checkers'&&opts.special&&(!opts.cpu||turn===opts.side)){
+    const bc=turn==='w'?0:W-1;
+    for(let r=0;r<H;r++){ const p=board[r][bc]; if(p&&p.t==='K'&&p.c===turn) castleMoves(board,r,bc).forEach(m=>{ h+=`<button data-r='${r}' data-c='${bc}' data-d='${m[0]}'>${m[0]>r?'Castle short (O-O)':'Castle long (O-O-O)'}</button>`; }); }
+  }
+  $('cas').innerHTML=h;
+}
+$('cas').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const r=+b.dataset.r, c=+b.dataset.c, d=+b.dataset.d;
+  sel=[r,c]; legal=legalMoves(board,r,c); click(d,c);
+};
+function boardLabels(g,C,R,s,T){   // rank numbers down the left edge and file letters along the bottom, like the chess board
+  g.font='bold '+Math.max(8,Math.round(s*.2))+'px Inter,sans-serif'; g.textAlign='left'; g.textBaseline='top';
+  for(let y=0;y<R;y++){ const c=R-1-y; g.fillStyle=c%2?T[0]:T[1]; g.fillText(String(c+1),2,y*s+2); }
+  g.textAlign='right'; g.textBaseline='bottom';
+  for(let x=0;x<C;x++){ g.fillStyle=x%2?T[0]:T[1]; g.fillText('abcdefgh'[x],x*s+s-2,R*s-2); }
+  g.textAlign='left'; g.textBaseline='alphabetic';
+}
 
 // The other games now live in a tab next to the chess settings
 (function(){
