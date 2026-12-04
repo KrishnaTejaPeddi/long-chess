@@ -350,6 +350,94 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 #hud #cas{order:4}
 #snake,#garden{background:#262522}
 .sbar{background:#262522}
+
+/* ===== Menu polish ===== */
+#menu{background:radial-gradient(1100px 650px at 12% -8%,rgba(129,182,76,.17),transparent 60%),radial-gradient(900px 600px at 105% 105%,rgba(70,116,233,.13),transparent 55%),linear-gradient(160deg,#252421,#161513);scrollbar-width:thin;scrollbar-color:#4a4843 transparent}
+#menu::before{opacity:.05;-webkit-mask-image:radial-gradient(ellipse at 25% 15%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 25% 15%,#000,transparent 72%)}
+#menu::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.5));pointer-events:none}
+.fp{opacity:.06}
+.mbox{max-width:1080px}
+#m-main-v{grid-template-columns:330px 1fr;gap:30px}
+.side{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:26px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);top:24px}
+.mlogo{width:52px;height:128px;margin:0 auto 18px;border-radius:12px;background-size:52px 52px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55),0 0 70px rgba(129,182,76,.28)}
+.mlogo svg{width:52px;height:52px;top:39px}
+.mt{font-size:50px;letter-spacing:.1em;background:linear-gradient(180deg,#fff 20%,#a9c98a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(129,182,76,.25))}
+.mt small{-webkit-text-fill-color:rgba(240,239,233,.55);letter-spacing:.8em}
+.ms{color:rgba(240,239,233,.6);margin:6px 0 14px}
+#rec{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(129,182,76,.14);color:#b4dc86;font-size:12px;font-weight:600;margin:0 0 14px!important}
+#rec:empty{display:none}
+.side .big{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;padding:17px;border-radius:15px;letter-spacing:.02em;box-shadow:0 5px 0 #4f7a2a,0 14px 30px rgba(129,182,76,.3)}
+.side .big::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);transform:translateX(-130%);transition:transform .7s}
+.side .big:hover::after{transform:translateX(130%)}
+.side .big:active{transform:translateY(2px);box-shadow:0 3px 0 #4f7a2a,0 8px 18px rgba(129,182,76,.25)}
+.side .big .ic{width:22px;height:22px}
+.side .alt{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:13px;font-size:15px;font-weight:600;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);transition:background .2s,transform .2s,border-color .2s}
+.side .alt:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);transform:translateY(-1px)}
+.side .alt .ic{width:19px;height:19px;opacity:.85}
+#m-resume{border-color:rgba(129,182,76,.45)!important;color:#c9ea9f}
+#m-resign{color:#ff9d8d}
+#sum{margin:14px 0 8px;text-align:left}
+#sum .sl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;margin-bottom:8px}
+#sum .chips{display:flex;flex-wrap:wrap;gap:6px}
+#sum .chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07)}
+#sum .chips span.hot{background:rgba(129,182,76,.18);border-color:rgba(129,182,76,.3);color:#c9ea9f}
+#opts{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:22px 24px 26px;box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ct{margin:0;font:900 28px 'Playfair Display',Georgia,serif;letter-spacing:.01em}
+.cs{margin:4px 0 18px;font-size:13.5px;opacity:.6}
+.tabs{gap:4px;padding:4px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);border-radius:15px;margin:0 0 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.mbox .tabs button{display:flex;align-items:center;gap:8px;padding:10px 15px;font-size:13.5px;border-radius:11px;border-bottom:0;opacity:.62;transition:background .2s,opacity .2s}
+.mbox .tabs button:hover{opacity:.95;background:rgba(255,255,255,.06)}
+.mbox .tabs button.on{opacity:1;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.25)}
+.tabs .ic{width:16px;height:16px;vertical-align:0;opacity:.9}
+.pnl{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.pnl.games{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.mbox .pnl .opt{padding:15px 16px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .2s,border-color .2s}
+.mbox .pnl .opt:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.13)}
+.opt label{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+.opt small{font-size:12px;opacity:.5;margin:9px 0 0;line-height:1.4}
+.seg{gap:3px;margin-top:10px;padding:3px;background:rgba(0,0,0,.28);border-radius:12px}
+.mbox .seg button{flex:1 1 auto;padding:7px 10px;font-size:12.5px;font-weight:600;border-radius:9px;background:transparent;color:rgba(240,239,233,.72);box-shadow:none;transition:background .2s,color .2s}
+.mbox .seg button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.mbox .seg button.on{background:linear-gradient(#8fc556,#76a940);color:#fff;box-shadow:0 2px 8px rgba(129,182,76,.35)}
+.pnl.on .opt,.pnl.on .mode,.pnl.on .stc,.pnl.on .ach{animation:rise .4s both}
+.pnl.on>:nth-child(2),.pnl.on #modes>:nth-child(2){animation-delay:.04s}
+.pnl.on>:nth-child(3),.pnl.on #modes>:nth-child(3){animation-delay:.08s}
+.pnl.on>:nth-child(4),.pnl.on #modes>:nth-child(4){animation-delay:.12s}
+.pnl.on>:nth-child(5),.pnl.on #modes>:nth-child(5){animation-delay:.16s}
+.pnl.on>:nth-child(6){animation-delay:.2s}
+.pnl .mode{padding:14px 16px;border-radius:16px;gap:14px;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.pnl .mode:hover{transform:translateY(-3px);border-color:rgba(129,182,76,.45);background:rgba(255,255,255,.1);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.pnl .mode .ml,.pnl .mode .ml svg{width:46px;height:46px}
+.pnl .mode .mt2 b{font-size:16px}
+.pnl .mode::after{content:'\203a';margin-left:auto;font-size:26px;opacity:.35;transition:transform .2s,opacity .2s}
+.pnl .mode:hover::after{transform:translateX(4px);opacity:.8}
+.stc{padding:16px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.07)}
+.stc b{font-size:34px;background:linear-gradient(180deg,#fff,#a9c98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stc span{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+.ach{border-radius:16px;border:1px solid rgba(255,255,255,.06);padding:12px 14px;opacity:.42}
+.ach .ic{width:20px;height:20px;padding:8px;border-radius:50%;background:rgba(255,255,255,.08);box-sizing:content-box}
+.ach.on{border-color:rgba(129,182,76,.35)}
+.ach.on .ic{background:rgba(129,182,76,.3);color:#d9f5b5}
+#m-help-v{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:28px 28px 22px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#m-help-v h2{font:900 28px 'Playfair Display',Georgia,serif;margin:0 0 12px}
+#m-help-v li{margin:6px 0}
+#mm,#editor{background:radial-gradient(900px 600px at 50% -10%,rgba(129,182,76,.16),transparent 60%),linear-gradient(160deg,#252421,#161513)}
+#mm .mbox{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:30px 26px 24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+#mm-logo svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.mbox .seg2{background:rgba(0,0,0,.28);padding:3px;border-radius:12px;gap:3px}
+.mbox .seg2 button{flex:1 1 auto;padding:8px 10px;border-radius:9px;background:transparent;color:rgba(240,239,233,.72)}
+.mbox .seg2 button.on{background:linear-gradient(#8fc556,#76a940);color:#fff;box-shadow:0 2px 8px rgba(129,182,76,.35)}
+.edtop{background:rgba(30,29,27,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:0 0 14px 14px;padding:10px 12px}
+.mbox button:focus-visible,#editor button:focus-visible,#mm button:focus-visible{outline:2px solid #b4dc86;outline-offset:2px}
+@media (max-width:760px){
+  .side{padding:20px 16px 16px;border-radius:20px}
+  #opts{padding:16px 14px 20px;border-radius:20px}
+  .mt{font-size:40px}
+  .ct{font-size:24px}
+  .pnl,.pnl.games{grid-template-columns:1fr}
+  .side .alt{padding:12px 14px}
+}
 #gmsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 #smsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 .cf{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cf linear forwards}
@@ -382,7 +470,7 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 <div id='garden'><div class='gbar'><span class='gs'><svg id='gsi' viewBox='0 0 24 24'></svg><b id='gsun'>150</b></span><div id='gcards'></div><b id='gprog'></b><button id='gx' aria-label='Close'></button></div><canvas id='gv'></canvas><div id='gmsg'></div></div>
 <div id='snake'><div class='sbar'><b class='st'><i id='sci'></i><span id='sc'>0</span></b><b class='st'><i id='sbi'></i><span id='sb'>0</span></b><span class='sp'></span><button id='smode'>Classic</button><button id='sx' aria-label='Close'></button></div><canvas id='sv'></canvas><div id='smsg'></div></div>
 <div id='menu'><div class='mbox'>
-<div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><button class='alt' id='m-edit'></button><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-draw' hidden>Offer draw</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
+<div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><div id='sum'></div><button class='alt' id='m-edit'></button><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-draw' hidden>Offer draw</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
 <div id='m-help-v' hidden><h2>How to play</h2><p>Tap a piece, then tap a dot to move it. Pieces move like normal chess, but the board is 8 wide and as long as you choose, so the armies start far apart.</p><ul><li><b>Moves per turn</b> – move several times in a row.</li><li><b>Slide limit</b> – caps how far rooks, bishops and queens glide.</li><li><b>Pawn first run / speed</b> – how far pawns can walk.</li><li><b>King stride</b> – the king can step further.</li><li><b>Reinforcements</b> – a free pawn joins each army every few rounds.</li><li><b>Fog of war</b> – you only see enemies near your own pieces.</li><li><b>King race</b> – you can also win by walking your king to the far end.</li><li><b>Hidden mines</b> – stepping on one destroys your piece (kings are safe).</li><li><b>Wrap-around</b> – pieces can leave one side and appear on the other.</li><li><b>Capture bonus</b> – a capture gives you another move.</li><li><b>Clock</b> – run out of time and you lose.</li><li><b>Checkers</b> – pieces move diagonally, jumping is compulsory, reach the far end to crown a king.</li></ul><p>Castling (the king hops 2 squares toward a rook that hasn’t moved) and en passant are included; you can turn them off in Custom game.</p><button class='alt' id='back2'>Back</button></div>
 </div></div>
 <svg width='0' height='0' style='position:absolute'><defs><linearGradient id='gw' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#d2d2d2'/></linearGradient><linearGradient id='gb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6e6e6e'/><stop offset='1' stop-color='#343434'/></linearGradient></defs></svg>
@@ -904,7 +992,7 @@ setInterval(()=>{   // the chess clock
 },250);
 // ---- Polish: chip-style pickers, saved settings, menu decoration, end-of-game confetti ----
 let shownEnd=false;
-function syncSegs(){ document.querySelectorAll('.seg').forEach(g=>{ const v=$('o-'+g.dataset.k).value; g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); }); }
+function syncSegs(){ document.querySelectorAll('.seg').forEach(g=>{ const v=$('o-'+g.dataset.k).value; g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); }); sumUpdate(); }
 MENU.forEach(m=>{
   const sel=$('o-'+m.k), seg=document.createElement('div'); seg.className='seg'; seg.dataset.k=m.k;
   seg.innerHTML=m.v.map(x=>`<button type='button' data-v='${x[0]}'>${x[1]}</button>`).join('');
@@ -1765,6 +1853,34 @@ function boardLabels(g,C,R,s,T){   // rank numbers down the left edge and file l
   g.textAlign='right'; g.textBaseline='bottom';
   for(let x=0;x<C;x++){ g.fillStyle=x%2?T[0]:T[1]; g.fillText('abcdefgh'[x],x*s+s-2,R*s-2); }
   g.textAlign='left'; g.textBaseline='alphabetic';
+}
+
+// ================= Menu polish: icons and a summary of your game =================
+Object.assign(ICONS,{
+  help:`<circle cx='12' cy='12' r='9' fill='none'/><path d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01' fill='none'/>`,
+  equal:`<path d='M5 9h14M5 15h14' fill='none'/>`,
+  grid:`<path d='M4 4h16v16H4zM4 12h16M12 4v16' fill='none'/>`,
+  book:`<path d='M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9' fill='none'/>`,
+  bolt:`<path d='M13 3L5 14h6l-1 7 8-11h-6z'/>`,
+  target:`<circle cx='12' cy='12' r='8' fill='none'/><circle cx='12' cy='12' r='3'/>`,
+  palette:`<path d='M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 8 8 0 0 0-8-9z' fill='none'/><circle cx='8' cy='11' r='1'/><circle cx='12' cy='8' r='1'/><circle cx='16' cy='11' r='1'/>`,
+  chart:`<path d='M5 20V10M12 20V4M19 20v-7' fill='none'/>`,
+  dice:`<rect x='4' y='4' width='16' height='16' rx='3' fill='none'/><circle cx='9' cy='9' r='1'/><circle cx='15' cy='15' r='1'/><circle cx='12' cy='12' r='1'/>`
+});
+$('m-help').innerHTML=ic('help')+' How to play'; $('m-resume').innerHTML=ic('play')+' Resume game';
+$('m-resign').innerHTML=ic('flag')+' Resign game'; $('m-draw').innerHTML=ic('equal')+' Offer draw';
+const TABICON={'Board':'grid','Rules':'book','Twists':'bolt','Match':'target','Look & sound':'palette','Stats':'chart','More games':'dice'};
+setTimeout(()=>{   // runs after every tab exists
+  document.querySelectorAll('.tabs button').forEach(b=>{ const n=b.textContent.trim(); if(TABICON[n]) b.innerHTML=ic(TABICON[n])+'<span>'+n.replace('&','&amp;')+'</span>'; });
+  const ct=document.querySelector('.ct'); if(ct) ct.insertAdjacentHTML('afterend','<p class="cs">Choose your rules, then press Play Chess.</p>');
+},0);
+function sumUpdate(){   // the little "Your game" chips under the Play button
+  const el=$('sum'); if(!el) return;
+  const m=k=>MENU.find(x=>x.k===k), val=k=>$('o-'+k)?$('o-'+k).value:'';
+  const lab=(mm,v)=>{ const x=mm.v.find(y=>String(y[0])===String(v)); return x?x[1]:v; };
+  const base=[lab(m('cpu'),val('cpu')), val('len')+' rows'], hot=[];
+  ['per','range','sprint','fog','pspeed','king','reinf','race','special','army','combo','mines','wrap','odds','coach','clock'].forEach(k=>{ const mm=m(k); if(mm&&val(k)!==String(mm.d)) hot.push(mm.t+': '+lab(mm,val(k))); });
+  el.innerHTML=`<div class='sl'>Your game</div><div class='chips'>`+base.map(t=>`<span>${t}</span>`).join('')+hot.slice(0,6).map(t=>`<span class='hot'>${t}</span>`).join('')+(hot.length>6?`<span class='hot'>+${hot.length-6} more</span>`:'')+`</div>`;
 }
 
 // The other games now live in a tab next to the chess settings
