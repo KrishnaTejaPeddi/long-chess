@@ -438,6 +438,17 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
   .pnl,.pnl.games{grid-template-columns:1fr}
   .side .alt{padding:12px 14px}
 }
+@media (min-width:761px){
+  #m-main-v{align-items:stretch}
+  .side{position:static;display:flex;flex-direction:column;align-items:stretch}
+  .side .mlogo{align-self:center}
+  .ver{margin-top:auto;padding-top:18px}
+  #opts{min-height:640px}
+}
+#gw stop,#gb stop{stop-opacity:var(--po,1)}
+.sq.last{background-image:linear-gradient(var(--hl,rgba(255,235,60,.45)),var(--hl,rgba(255,235,60,.45)))}
+.nocoords .rk,.nocoords .fl{display:none}
+.nohints .sq.go::after{display:none}
 #gmsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 #smsg{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 20px Inter,sans-serif;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;white-space:pre-line}
 .cf{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cf linear forwards}
@@ -532,12 +543,20 @@ const MENU = [
   {k:"coach",t:"Threat highlights",h:"Glow your pieces that can be captured",v:[[0,"Off"],[1,"On"]],d:0},
   {k:"autoq",t:"Auto-queen",h:"Always promote to a queen",v:[[0,"Off"],[1,"On"]],d:0},
   {k:"talk",t:"CPU trash talk",h:"The bot roasts you while you play",v:[[1,"On"],[0,"Off"]],d:1},
+  {k:"delay",t:"CPU move speed",h:"How long the CPU waits before it moves",v:[[300,"Fast"],[750,"Normal"],[1400,"Slow"]],d:750},
   {k:"clock",t:"Clock",h:"Time each side gets for the whole game",v:[[0,"Off"],[3,"3 min"],[5,"5 min"],[10,"10 min"],[20,"20 min"]],d:0},
   {k:"inc",t:"Clock bonus",h:"Seconds added to your clock after each move",v:[[0,"None"],[2,"+2 s"],[5,"+5 s"],[10,"+10 s"]],d:0},
-  {grp:"Look & sound",k:"theme",t:"Board colours",h:"",v:[["green","Green"],["walnut","Walnut"],["ice","Ice"],["violet","Violet"],["night","Night"]],d:"green"},
+  {grp:"Look",k:"theme",t:"Board colours",h:"",v:[["green","Green"],["walnut","Walnut"],["ice","Ice"],["violet","Violet"],["night","Night"]],d:"green"},
   {k:"pieces",t:"Piece colours",h:"",v:[["classic","Classic"],["gold","Gold & Navy"],["coral","Coral & Teal"]],d:"classic"},
+  {k:"pstyle",t:"Piece style",h:"Shaded, flat colour, or see-through",v:[["soft","Shaded"],["flat","Flat"],["ghost","Ghost"]],d:"soft"},
   {k:"sz",t:"Square size",h:"",v:[[40,"Small"],[52,"Normal"],[64,"Large"]],d:52},
-  {k:"tone",t:"Sound tone",h:"How sharp the piece sounds are",v:[[900,"Muffled"],[2200,"Medium"],[6000,"Bright"]],d:900}
+  {k:"hl",t:"Last-move colour",h:"The glow on the squares of the last move",v:[["yellow","Yellow"],["blue","Blue"],["pink","Pink"],["green","Green"]],d:"yellow"},
+  {k:"coords",t:"Board coordinates",h:"Show the letters and row numbers",v:[[1,"Show"],[0,"Hide"]],d:1},
+  {k:"hints",t:"Move dots",h:"Show where the selected piece can go",v:[[1,"Show"],[0,"Hide"]],d:1},
+  {k:"anim",t:"Piece animation",h:"How fast pieces slide",v:[[0,"Off"],[.6,"Fast"],[1,"Normal"],[1.6,"Slow"]],d:1},
+  {grp:"Sound",k:"tone",t:"Sound tone",h:"How bright the sounds are",v:[[1800,"Soft"],[3600,"Natural"],[9000,"Crisp"]],d:3600},
+  {k:"sfx",t:"Piece sound",h:"What pieces sound like on the board",v:[["wood","Wood"],["felt","Felt"],["marble","Marble"],["glass","Glass"]],d:"wood"},
+  {k:"vol",t:"Volume",h:"Master volume for every sound",v:[[.4,"Low"],[.8,"Normal"],[1,"Loud"]],d:.8}
 ];
 const opts = {};
 MENU.forEach(m => opts[m.k] = m.d);
@@ -802,7 +821,7 @@ function cpuTurn(){
   setTimeout(()=>{
     if(id!==gid || over || rvLive || turn!==cpuColor() || document.getElementById('menu').classList.contains('show')) return;
     doMove(...cpuPick()); scrollFlag=true; draw(); cpuTurn(); runPremove();
-  }, 750);
+  }, (+opts.delay||750));
 }
 
 // ---- Drawing ----
@@ -868,7 +887,7 @@ function draw(){
     if(pc){
       const z=el.children[0].offsetWidth||52, dx=(r-rr)*z, dy=(row(c)-row(cc))*z, dist=Math.hypot(dx,dy)/z;
       pc.style.zIndex=5;
-      pc.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:Math.min(140+dist*22,520),easing:'cubic-bezier(.25,.8,.3,1)'});
+      pc.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:Math.max(1,Math.min(140+dist*22,520)*opts.anim),easing:'cubic-bezier(.25,.8,.3,1)'});
     }
     if(scrollFlag) t.scrollIntoView({block:'center',behavior:'smooth'});
   }
@@ -976,11 +995,15 @@ const PCOL={classic:['#ffffff','#d2d2d2','#6e6e6e','#343434'],gold:['#fff3c4','#
 function applyLook(){
   const t=THEMES[$('o-theme').value], p=PCOL[$('o-pieces').value], s=document.documentElement.style;
   s.setProperty('--light',t[0]); s.setProperty('--dark',t[1]);
-  ['gw1','gw2','gb1','gb2'].forEach((k,i)=>s.setProperty('--'+k,p[i]));
+  const ps=$('o-pstyle').value;
+  ['gw1','gw2','gb1','gb2'].forEach((k,i)=>s.setProperty('--'+k,(ps==='flat'&&(i===1||i===3))?p[i-1]:p[i]));
+  s.setProperty('--po',ps==='ghost'?'.2':'1');
+  s.setProperty('--hl','rgba('+({yellow:'255,235,60',blue:'80,160,255',pink:'255,120,180',green:'120,230,120'}[$('o-hl').value]||'255,235,60')+',.45)');
+  document.body.classList.toggle('nocoords',$('o-coords').value==='0'); document.body.classList.toggle('nohints',$('o-hints').value==='0');
   s.setProperty('--szopt',$('o-sz').value+'px');
-  if(master) master.frequency.value=+$('o-tone').value;
+  if(master){ master.frequency.value=+$('o-tone').value||3600; masterG.gain.value=.9*(+$('o-vol').value||.8); }
 }
-['theme','pieces','sz','tone'].forEach(k=>{ $('o-'+k).onchange=applyLook; });
+['theme','pieces','pstyle','hl','coords','hints','sz','tone','vol'].forEach(k=>{ $('o-'+k).onchange=applyLook; });
 function fmt(ms){ const s=Math.ceil(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 let lastT=Date.now();
 setInterval(()=>{   // the chess clock
@@ -1869,7 +1892,7 @@ Object.assign(ICONS,{
 });
 $('m-help').innerHTML=ic('help')+' How to play'; $('m-resume').innerHTML=ic('play')+' Resume game';
 $('m-resign').innerHTML=ic('flag')+' Resign game'; $('m-draw').innerHTML=ic('equal')+' Offer draw';
-const TABICON={'Board':'grid','Rules':'book','Twists':'bolt','Match':'target','Look & sound':'palette','Stats':'chart','More games':'dice'};
+const TABICON={'Board':'grid','Rules':'book','Twists':'bolt','Match':'target','Look':'palette','Sound':'sound','Stats':'chart','More games':'dice'};
 setTimeout(()=>{   // runs after every tab exists
   document.querySelectorAll('.tabs button').forEach(b=>{ const n=b.textContent.trim(); if(TABICON[n]) b.innerHTML=ic(TABICON[n])+'<span>'+n.replace('&','&amp;')+'</span>'; });
   const ct=document.querySelector('.ct'); if(ct) ct.insertAdjacentHTML('afterend','<p class="cs">Choose your rules, then press Play Chess.</p>');
@@ -1882,6 +1905,54 @@ function sumUpdate(){   // the little "Your game" chips under the Play button
   ['per','range','sprint','fog','pspeed','king','reinf','race','special','army','combo','mines','wrap','odds','coach','clock'].forEach(k=>{ const mm=m(k); if(mm&&val(k)!==String(mm.d)) hot.push(mm.t+': '+lab(mm,val(k))); });
   el.innerHTML=`<div class='sl'>Your game</div><div class='chips'>`+base.map(t=>`<span>${t}</span>`).join('')+hot.slice(0,6).map(t=>`<span class='hot'>${t}</span>`).join('')+(hot.length>6?`<span class='hot'>+${hot.length-6} more</span>`:'')+`</div>`;
 }
+
+// ================= Sound: a cleaner, more natural "tok" for the pieces =================
+// Each piece sound is a few very short, fast-fading tones (like the parts of a wooden knock),
+// a low thump from the board, and a tiny click. There is no echo or whoosh any more.
+let masterG=null;
+function out(){
+  if(!master){
+    const lp=ctx.createBiquadFilter(), comp=ctx.createDynamicsCompressor(), g=ctx.createGain();
+    lp.type='lowpass'; lp.frequency.value=+opts.tone||3600; lp.Q.value=.5;
+    comp.threshold.value=-16; comp.knee.value=10; comp.ratio.value=6; comp.attack.value=.002; comp.release.value=.12;
+    g.gain.value=.9*(+opts.vol||.8);
+    lp.connect(comp); comp.connect(g); g.connect(ctx.destination); master=lp; masterG=g;
+  }
+  return master;
+}
+function tone(f,d,type,v,t0,f2){
+  const a=A(); if(!a||muted||a.state!=='running') return;
+  const t=a.currentTime+(t0||0), o=a.createOscillator(), g=a.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.0012); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g); g.connect(out()); o.start(t); o.stop(t+d+.02);
+}
+const SETS={
+  wood:{f:[560,1330,2310],d:[.04,.026,.016],g:[.5,.3,.16],th:[120,78,.4],click:.2,ck:3000},
+  felt:{f:[320,740,1180],d:[.07,.045,.028],g:[.45,.2,.1],th:[100,64,.5],click:.04,ck:1600},
+  marble:{f:[900,2100,3600],d:[.04,.024,.014],g:[.42,.3,.2],th:[170,105,.28],click:.3,ck:4800},
+  glass:{f:[1250,2900,4500],d:[.12,.07,.04],g:[.35,.28,.18],th:[220,140,.12],click:.22,ck:6200}
+};
+function knock(v,p,t0){
+  const S=SETS[opts.sfx]||SETS.wood;
+  S.f.forEach((f,i)=>tone(f*p,S.d[i],'sine',S.g[i]*v,t0));
+  tone(S.th[0]*p,.055,'sine',S.th[2]*v,t0,S.th[1]*p);
+  noise(.008,S.click*v,t0,S.ck);
+}
+Object.assign(SFX,{
+  select(){ tone(1800,.03,'sine',.05); noise(.004,.05,0,3500); },
+  move(){ knock(1,.95+Math.random()*.1,0); },
+  capture(){ knock(1.3,.9+Math.random()*.08,0); knock(.5,1.12,.05); },
+  castle(){ knock(1,.92,0); knock(.9,1.06,.13); },
+  check(){ tone(880,.12,'triangle',.07); tone(1175,.2,'triangle',.06,.09); },
+  promote(){ knock(1,1,0); [784,988,1319].forEach((f,i)=>tone(f,.16,'triangle',.07,.1+i*.07)); },
+  setup(){ for(let i=0;i<7;i++) knock(.5,.88+Math.random()*.3,i*.08+Math.random()*.03); },
+  win(){ [523,659,784,1047].forEach((f,i)=>{ tone(f,.5,'triangle',.09,i*.1); tone(f*2,.3,'sine',.03,i*.1); }); },
+  lose(){ [440,392,330].forEach((f,i)=>tone(f,.6,'triangle',.09,i*.2)); },
+  draw(){ tone(440,.35,'triangle',.08); tone(440,.35,'triangle',.08,.22); }
+});
+// Settings saved by an older version (like the old sound tone) may not match any choice now: use the default
+MENU.forEach(m=>{ const s=$('o-'+m.k); if(s&&s.value==='') s.value=m.d; }); syncSegs();
 
 // The other games now live in a tab next to the chess settings
 (function(){
