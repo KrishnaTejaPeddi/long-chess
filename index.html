@@ -95,10 +95,7 @@ details{background:var(--panel);border-color:rgba(127,127,127,.3);font-family:in
 .ms{text-align:center;opacity:.7;margin:4px 0 22px}
 .mbox button{width:100%;margin:6px 0;padding:14px;font-size:17px;border-radius:10px}
 .mbox .big{background:#81b64c;color:#fff;font-size:22px;padding:18px;box-shadow:0 4px 0 #5d8a35}
-.mbox .alt,.mbox .pre{background:#3d3b37;color:#f0efe9}
-.mbox .pre{text-align:left;font-weight:400}
-.mbox .pre b{display:block;font-size:16px}
-.mbox .pre small{opacity:.7;font-size:12px}
+.mbox .alt{background:#3d3b37;color:#f0efe9}
 .mh{margin:18px 0 4px;opacity:.7;font-size:13px;text-transform:uppercase;letter-spacing:1px}
 .mbox select{background:#3d3b37;color:#f0efe9;border:0;border-radius:6px;padding:6px}
 .mbox p,.mbox li{line-height:1.45;font-size:14px}
@@ -146,8 +143,6 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mbox .seg button{width:auto;margin:0;padding:7px 12px;font-size:13px;font-weight:600;border-radius:99px;background:#3d3b37;color:#f0efe9;box-shadow:none}
 .mbox .seg button.on{background:#81b64c;color:#fff}
-.mbox .pre{border:1px solid rgba(255,255,255,.08);transition:transform .15s,background .15s}
-.mbox .pre:hover{transform:translateY(-2px);background:#4a4843}
 .mbox .big{letter-spacing:.04em}
 #over{overflow:hidden}
 #oi{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
@@ -157,7 +152,6 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 @keyframes gone{to{opacity:0;transform:scale(.4) rotate(18deg)}}
 .pt{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffd24d;z-index:6;pointer-events:none;animation:pt .45s ease-out forwards}
 @keyframes pt{to{transform:rotate(var(--a)) translateX(24px) scale(0);opacity:0}}
-.mbox .pre:disabled{opacity:.45;cursor:not-allowed}
 #undo{padding:7px 11px}
 #snake{display:none;position:fixed;inset:0;z-index:40;background:#4a752c;flex-direction:column;align-items:center}
 #snake.show{display:flex}
@@ -207,7 +201,6 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 .st{display:inline-flex;align-items:center;gap:6px}
 .boom .ic{width:36px;height:36px}
 .ct{margin:12px 0 0;font-size:18px;text-align:left}
-.side .mode{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px}
 .ml{flex:none;width:36px;height:36px}
 .ml svg{width:36px;height:36px;display:block}
 .mt2 b{display:block;font-size:15px}
@@ -454,6 +447,26 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 .cf{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cf linear forwards}
 @keyframes cf{0%{opacity:1}100%{opacity:1;transform:translateY(105vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Self-review polish ===== */
+.mv .q{font-style:normal;font-weight:800;margin-left:1px}
+.mv .q0{color:#e6b800}.mv .q1{color:#ff9a3d}.mv .qq{color:#ff5a5a}
+#rst{margin-left:8px;padding:2px 10px;font-size:11px;font-weight:600;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(240,239,233,.8);box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+#rst:hover{background:rgba(255,255,255,.16)}
+@media (max-width:919px){
+  #hud{padding:4px 0}
+  .pl{padding:4px 8px;gap:6px}
+  .av{width:24px;height:24px}
+  .pl .av svg{width:18px;height:18px}
+  .pl b{font-size:12px}
+  .cp{font-size:13px;min-height:16px;line-height:16px}
+  .clk{font-size:13px;padding:2px 6px}
+  .row{margin-top:4px;gap:4px}
+  #status{font-size:13px}
+  .row button,#rv button{padding:5px 8px}
+  #moves{margin-top:4px}
+  #rv{margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -482,7 +495,7 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 <div id='snake'><div class='sbar'><b class='st'><i id='sci'></i><span id='sc'>0</span></b><b class='st'><i id='sbi'></i><span id='sb'>0</span></b><span class='sp'></span><button id='smode'>Classic</button><button id='sx' aria-label='Close'></button></div><canvas id='sv'></canvas><div id='smsg'></div></div>
 <div id='menu'><div class='mbox'>
 <div id='m-main-v'><div class='side'><div class='mlogo' id='mlogo'></div><h1 class='mt'><small>LONG</small>CHESS</h1><p class='ms'>Chess, stretched to any length.</p><p class='ms' id='rec' style='margin-top:-14px'></p><button class='big' id='m-play'></button><div id='sum'></div><button class='alt' id='m-edit'></button><div id='modes'></div><button class='alt' id='m-help'>How to play</button><button class='alt' id='m-resume' hidden>Resume game</button><button class='alt' id='m-draw' hidden>Offer draw</button><button class='alt' id='m-resign' hidden>Resign game</button><p class='ver'>Long Chess · v1.0</p></div><div id='opts'></div></div>
-<div id='m-help-v' hidden><h2>How to play</h2><p>Tap a piece, then tap a dot to move it. Pieces move like normal chess, but the board is 8 wide and as long as you choose, so the armies start far apart.</p><ul><li><b>Moves per turn</b> – move several times in a row.</li><li><b>Slide limit</b> – caps how far rooks, bishops and queens glide.</li><li><b>Pawn first run / speed</b> – how far pawns can walk.</li><li><b>King stride</b> – the king can step further.</li><li><b>Reinforcements</b> – a free pawn joins each army every few rounds.</li><li><b>Fog of war</b> – you only see enemies near your own pieces.</li><li><b>King race</b> – you can also win by walking your king to the far end.</li><li><b>Hidden mines</b> – stepping on one destroys your piece (kings are safe).</li><li><b>Wrap-around</b> – pieces can leave one side and appear on the other.</li><li><b>Capture bonus</b> – a capture gives you another move.</li><li><b>Clock</b> – run out of time and you lose.</li><li><b>Checkers</b> – pieces move diagonally, jumping is compulsory, reach the far end to crown a king.</li></ul><p>Castling (the king hops 2 squares toward a rook that hasn’t moved) and en passant are included; you can turn them off in Custom game.</p><button class='alt' id='back2'>Back</button></div>
+<div id='m-help-v' hidden><h2>How to play</h2><p>Tap a piece, then tap a dot to move it. Pieces move like normal chess, but the board is 8 wide and as long as you choose, so the armies start far apart.</p><ul><li><b>Moves per turn</b> – move several times in a row.</li><li><b>Slide limit</b> – caps how far rooks, bishops and queens glide.</li><li><b>Pawn first run / speed</b> – how far pawns can walk.</li><li><b>King stride</b> – the king can step further.</li><li><b>Reinforcements</b> – a free pawn joins each army every few rounds.</li><li><b>Fog of war</b> – you only see enemies near your own pieces.</li><li><b>King race</b> – you can also win by walking your king to the far end.</li><li><b>Hidden mines</b> – stepping on one destroys your piece (kings are safe).</li><li><b>Wrap-around</b> – pieces can leave one side and appear on the other.</li><li><b>Capture bonus</b> – a capture gives you another move.</li><li><b>Clock</b> – run out of time and you lose.</li><li><b>Checkers</b> – pieces move diagonally, jumping is compulsory, reach the far end to crown a king.</li><li><b>Move ratings</b> – a ?!, ? or ?? after a move means the evaluation bar dropped sharply because of it.</li><li><b>Keyboard</b> – ← → step through the game, ↑ ↓ jump to the start or the end, H for a hint, F to flip the board, U to undo, Esc for the menu.</li></ul><p>Castling (the king hops 2 squares toward a rook that hasn’t moved) and en passant are included; you can turn them off in Custom game.</p><button class='alt' id='back2'>Back</button></div>
 </div></div>
 <svg width='0' height='0' style='position:absolute'><defs><linearGradient id='gw' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#d2d2d2'/></linearGradient><linearGradient id='gb' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6e6e6e'/><stop offset='1' stop-color='#343434'/></linearGradient></defs></svg>
 <div id="tags"></div>
@@ -493,7 +506,6 @@ button:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
 <script>
 const H = 8;           // board is always 8 squares wide
 let W = 20;            // ...and this many squares long (changeable)
-const GLYPH = {K:"\u265A",Q:"\u265B",R:"\u265C",B:"\u265D",N:"\u265E",P:"\u265F"};
 const VAL = {P:1,N:3,B:3,R:5,Q:9,K:1000,M:1,D:2.5};
 const BACK = ["R","N","B","Q","K","B","N","R"];
 
@@ -570,17 +582,12 @@ function readMenu(){
 }
 
 let board, turn, left, sel, legal, over, winner, gid = 0;
-let lastMove=null, caps={w:[],b:[]}, hist=[], introPending=false, animPending=false, scrollFlag=false, endTitle="", endSub="", round=0, spawned=[], started=false, mines=new Set(), booms=[], clock={w:0,b:0}, snaps=[], lastCap=null, camp=null, nextCamp=null, ep=null, ckChain=null;
+let lastMove=null, caps={w:[],b:[]}, hist=[], introPending=false, animPending=false, scrollFlag=false, endTitle="", endSub="", round=0, spawned=[], started=false, mines=new Set(), booms=[], clock={w:0,b:0}, snaps=[], lastCap=null, ep=null, ckChain=null;
 
 // ---- Sound effects (made with code, so no audio files needed) ----
-let ctx=null, armed=false, muted=false;
+let ctx=null, armed=false, muted=false, master=null, masterG=null;
 addEventListener('pointerdown',()=>{armed=true;A();},{once:true});   // browsers only allow sound after a tap
 function A(){ if(!armed) return null; if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; }
-function tone(f,d,type,v,t0,f2){ const a=A(); if(!a||muted||a.state!=='running') return;
-  const t=a.currentTime+(t0||0), o=a.createOscillator(), g=a.createGain();
-  o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
-  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(0.001,t+d);
-  o.connect(g); g.connect(out()); o.start(t); o.stop(t+d); }
 function noise(d,v,t0,fq){ const a=A(); if(!a||muted||a.state!=='running') return;
   const n=Math.floor(a.sampleRate*d), buf=a.createBuffer(1,n,a.sampleRate), x=buf.getChannelData(0);
   for(let i=0;i<n;i++) x[i]=(Math.random()*2-1)*(1-i/n);
@@ -588,14 +595,23 @@ function noise(d,v,t0,fq){ const a=A(); if(!a||muted||a.state!=='running') retur
   f.type='bandpass'; f.frequency.value=fq; s.buffer=buf; g.gain.value=v;
   s.connect(f); f.connect(g); g.connect(out()); s.start(a.currentTime+(t0||0)); }
 const SFX={
-  select(){ tone(700,.04,'sine',.07); },
-  move(){ tone(260,.1,'triangle',.4,0,120); noise(.035,.18,0,3000); },
-  capture(){ tone(180,.18,'triangle',.5,0,60); noise(.14,.4,0,1400); },
-  check(){ tone(880,.1,'square',.1); tone(1320,.18,'square',.1,.09); },
-  promote(){ [523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.25,i*.07)); },
-  win(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.28,i*.11)); },
-  lose(){ [392,349,311,262].forEach((f,i)=>tone(f,.35,'sawtooth',.15,i*.18)); },
-  draw(){ tone(440,.3,'sine',.25); tone(440,.3,'sine',.25,.25); }
+  select(){ tone(1800,.03,'sine',.05); noise(.004,.05,0,3500); },
+  move(){ knock(1,.95+Math.random()*.1,0); },
+  capture(){ knock(1.3,.9+Math.random()*.08,0); knock(.5,1.12,.05); },
+  castle(){ knock(1,.92,0); knock(.9,1.06,.13); },
+  check(){ tone(880,.12,'triangle',.07); tone(1175,.2,'triangle',.06,.09); },
+  promote(){ knock(1,1,0); [784,988,1319].forEach((f,i)=>tone(f,.16,'triangle',.07,.1+i*.07)); },
+  setup(){ for(let i=0;i<7;i++) knock(.5,.88+Math.random()*.3,i*.08+Math.random()*.03); },
+  win(){ [523,659,784,1047].forEach((f,i)=>{ tone(f,.5,'triangle',.09,i*.1); tone(f*2,.3,'sine',.03,i*.1); }); },
+  lose(){ [440,392,330].forEach((f,i)=>tone(f,.6,'triangle',.09,i*.2)); },
+  draw(){ tone(440,.35,'triangle',.08); tone(440,.35,'triangle',.08,.22); },
+  spawn(){ tone(300,.14,'sine',.12,0,700); },
+  boom(){ tone(70,.5,'sine',.55,0,30); noise(.4,.2,0,300); noise(.12,.15,0,1500); },
+  snakeEat(){ tone(520,.09,'sine',.18,0,780); tone(780,.1,'sine',.1,.06); },
+  snakeDie(){ tone(180,.45,'triangle',.25,0,55); noise(.15,.1,0,500); },
+  sunGet(){ tone(880,.1,'sine',.1,0,1320); },
+  mow(){ tone(150,.5,'sawtooth',.08,0,70); },
+  horn(){ tone(110,.7,'sawtooth',.12,0,90); tone(165,.7,'sawtooth',.08,.02,135); }
 };
 const other = c => c==="w" ? "b" : "w";
 const cpuColor = () => opts.cpu ? other(opts.side) : null;
@@ -616,7 +632,7 @@ function newGame(){
   for(let i=0;i<opts.mines;i++) mines.add(Math.floor(Math.random()*H)+","+(3+Math.floor(Math.random()*(W-6))));
   if(opts.game==="checkers"){ board=Array.from({length:H},()=>Array(W).fill(null)); for(let r=0;r<H;r++)for(let c=0;c<W;c++){ if((r+c)%2===1){ if(c<3) board[r][c]={t:"M",c:"w"}; else if(c>=W-3) board[r][c]={t:"M",c:"b"}; } } }
   clock={w:opts.clock*60000,b:opts.clock*60000};
-  snaps=[]; lastCap=null; camp=nextCamp; nextCamp=null; ep=null; ckChain=null; rvLive=null; rvIdx=-1; plies=[]; pre=null; $('clog').innerHTML=''; setTimeout(()=>say('start'),900);
+  snaps=[]; lastCap=null; ep=null; ckChain=null; rvLive=null; rvIdx=-1; plies=[]; pre=null; endTitle=''; endSub=''; evCache.clear(); $('clog').innerHTML=''; setTimeout(()=>say('start'),900);
   if(opts.army==="shuffle"){ const o=[...BACK].sort(()=>Math.random()-.5); for(let r=0;r<H;r++){ board[r][0].t=o[r]; board[r][W-1].t=o[r]; } }
   if(opts.odds!=="none" && opts.cpu && opts.game!=="checkers"){   // handicap: the CPU starts a piece or three down
     const cs=other(opts.side), col=cs==="w"?0:W-1, pc=cs==="w"?1:W-2;
@@ -653,6 +669,7 @@ function pseudo(b,r,c){
     for(let k=1;k<=maxStep;k++){ const cc=c+k*d; if(!inside(r,cc)||b[r][cc]) break; out.push([r,cc]); }
     for(const dr of [-1,1]){ const rn=opts.wrap?(r+dr+H)%H:r+dr; const q = inside(rn,c+d) && b[rn][c+d]; if(q && q.c!==p.c) out.push([rn,c+d]); }
   }
+  if(opts.wrap && out.length>1){ const seen=new Set(); return out.filter(m=>{ const k=m[0]*100+m[1]; if(seen.has(k)) return false; seen.add(k); return true; }); }   // wrap-around can reach a square two ways
   return out;
 }
 
@@ -725,7 +742,7 @@ function doMove(r,c,rr,cc){
   const mover=turn, piece=board[r][c], d0=piece.c==="w"?1:-1;
   const target = opts.game==="checkers" ? (Math.abs(cc-c)===2 ? board[(r+rr)/2][(c+cc)/2] : null) : (board[rr][cc]||((piece.t==="P"&&rr!==r)?board[rr][cc-d0]:null));   // chess: the last part is en passant
   board=applyMove(board,r,c,rr,cc);
-  lastMove=[r,c,rr,cc]; animPending=true; lastDist=Math.hypot(rr-r,cc-c);
+  lastMove=[r,c,rr,cc]; animPending=true;
   ep=(piece.t==="P" && Math.abs(cc-c)>=2) ? {sq:[rr,cc-(piece.c==="w"?1:-1)],color:mover} : null;
   lastCap=target?{t:target.t,c:target.c}:null;
   if(target){ caps[mover].push(target.t); if(opts.combo) left++; }
@@ -787,33 +804,68 @@ function click(r,c){
 
 // ---- The CPU ----
 function score(b,color){
-  let s=0;
+  let s=0; const mat={w:0,b:0}, kp={};
   for(let r=0;r<H;r++)for(let c=0;c<W;c++){
     const p=b[r][c]; if(!p) continue;
-    const prog = p.c==="w" ? c : W-1-c;           // how far it has marched
-    let v = VAL[p.t] + (p.t==="K" ? (opts.race===1?0.3:0) : (p.t==="P"||p.t==="M") ? 0.12 : 0.02)*prog;
-    if(p.t==="K" && opts.race===1 && prog===W-1) v+=1000;
-    if(p.t==="K" && p.cs) v+=.5;   // a castled king is safer, so the CPU now likes to castle
+    const prog = p.c==="w" ? c : W-1-c;                      // how far it has marched
+    let v = VAL[p.t];
+    if(p.t==="K"){
+      if(opts.race===1) v+=0.3*prog;
+      if(opts.race===1 && prog===W-1) v+=1000;
+      if(p.cs) v+=.5;                                        // a castled king is safer
+      kp[p.c]=[r,c];
+    } else {
+      mat[p.c]+=VAL[p.t];
+      if(p.t==="P"||p.t==="M"){ const f=prog/(W-1); v+=.05*prog+2.2*f*f*f; }   // the closer a pawn is to promotion, the better
+      else v+=.02*prog+.04*(3.5-Math.abs(r-3.5));                              // other pieces like the middle files
+    }
     s += p.c===color ? v : -v;
+  }
+  if(kp.w && kp.b && opts.game!=="checkers"){   // when far ahead: drive the enemy king to an edge and bring your own king close
+    const foe=color==="w"?"b":"w", lead=mat[color]-mat[foe];
+    if(Math.abs(lead)>=3){
+      const L=lead>0?color:foe, E=kp[L==="w"?"b":"w"], K=kp[L];
+      const ed=Math.min(3,E[0],H-1-E[0],E[1],W-1-E[1]), dist=Math.max(Math.abs(E[0]-K[0]),Math.abs(E[1]-K[1]));
+      s+=(lead>0?1:-1)*((3-ed)*.15+(1-dist/(W-1))*.8);
+    }
   }
   return s;
 }
 function cpuPick(){
-  const me=turn, ms=listMoves(board,me,true);
-  if(opts.cpu===1) return ms[Math.floor(Math.random()*ms.length)];   // Easy: random
-  let best=-1e9, pick=ms[0];
-  for(const m of ms){
-    const nb=applyMove(board,...m);
-    let s=score(nb,me);                                               // Medium: best right now
-    if(opts.cpu===3){                                                 // Hard: also fear the best reply
-      for(const q of listMoves(nb,other(me),false)){
-        const v=score(applyMove(nb,...q),me); if(v<s) s=v;
-      }
-    }
-    s+=Math.random()*0.05;
-    if(s>best){best=s;pick=m;}
+  const me=turn, opp=other(me), lvl=opts.cpu, root=listMoves(board,me,true);
+  if(!root.length) return undefined;
+  if(lvl===1){                                                                // Easy: mostly random, but sometimes grabs a piece
+    const grabs=root.filter(m=>board[m[2]][m[3]]).sort((a,b)=>VAL[board[b[2]][b[3]].t]-VAL[board[a[2]][a[3]].t]);
+    return (grabs.length&&Math.random()<.4)?grabs[0]:root[Math.floor(Math.random()*root.length)];
   }
-  return pick;
+  const chess=opts.game!=='checkers', nb=m=>applyMove(board,m[0],m[1],m[2],m[3]);
+  if(chess) for(const m of root){ const n=nb(m); if(inCheck(n,opp)&&!hasLegal(n,opp)) return m; }   // always play checkmate in one
+  const seen=new Map();
+  if(opts.per===1) snaps.forEach(sn=>{ const k=pk(sn.b,sn.turn); seen.set(k,(seen.get(k)||0)+1); });
+  const cand=root.map(m=>({m,n:nb(m),s:0,bad:false,stale:false}));
+  if(chess) cand.forEach(c=>{ if(mateIn1(c.n,opp)) c.bad=true; else if(!hasLegal(c.n,opp)) c.stale=true; });
+  let pool=cand.filter(c=>!c.bad); if(!pool.length) pool=cand;                // never allow a mate in one if there is a choice
+  const maxD=lvl===3?3:2;
+  evMax=1e9; evTime=performance.now()+(lvl===3?1100:350);                     // think for at most about a second
+  try{
+    for(let d=1;d<=maxD;d++){
+      evAbort=false; evNodes=0; let best=-1e9; const got=new Map();
+      pool.sort((a,b)=>b.s-a.s);                                              // best moves first makes the search faster
+      for(const c of pool){
+        const v=c.stale?0:-evSearch(c.n,opp,d-1,-9999,-(best-.06));
+        if(evAbort&&d>1) break;
+        got.set(c,v); if(v>best) best=v;
+      }
+      if(evAbort&&d>1) break;                                                 // out of time: keep the last finished depth
+      pool.forEach(c=>{ c.s=got.has(c)?got.get(c):-1e9; });
+    }
+  } finally { evMax=20000; evTime=0; evAbort=false; }
+  pool.forEach(c=>{                                                           // repetition: avoid a draw when ahead, welcome it when behind
+    const rep=(seen.get(pk(c.n,opp))||0)+1;
+    if(opts.per===1&&rep>=2){ if(rep>=3&&c.s>.4) c.s-=4; else if(rep>=3&&c.s<-.4) c.s+=.5; else if(c.s>1) c.s-=.4; }
+  });
+  const top=Math.max(...pool.map(c=>c.s)), tol=lvl===3?.03:.35, pick=pool.filter(c=>c.s>=top-tol);   // Medium is a little loose, Hard is sharp
+  return pick[Math.floor(Math.random()*pick.length)].m;
 }
 function cpuTurn(){
   if(over || turn!==cpuColor()) return;
@@ -870,6 +922,9 @@ function draw(){
   const row=c=>wb?W-1-c:c;
   const sq=(r,c)=>el.children[row(c)*H+r];
   const bc=wb?0:W-1;
+  el.setAttribute('role','group'); el.setAttribute('aria-label','Long chess board');   // so screen readers can read the squares
+  [...el.children].forEach((d,i)=>{ const dr=Math.floor(i/H), r=i%H, c=wb?W-1-dr:dr, p=d.querySelector('span')?board[r][c]:null;
+    d.setAttribute('aria-label','abcdefgh'[r]+(c+1)+(p?', '+(p.c==='w'?'white ':'black ')+PNAME[p.t]:'')); });
   if(pre){ if(pre.from) sq(pre.from[0],pre.from[1]).classList.add('pre'); if(pre.to) sq(pre.to[0],pre.to[1]).classList.add('pre'); }
   if(sel && opts.game!=='checkers'){ const kp=board[sel[0]][sel[1]]; if(kp&&kp.t==='K') legal.forEach(m=>{ if(m[1]===sel[1]&&Math.abs(m[0]-sel[0])===2) sq(m[0],m[1]).classList.add('castle'); }); }
   if(opts.coach && opts.game!=='checkers' && !over){   // threat highlights: your pieces that can be captured right now
@@ -935,32 +990,6 @@ document.getElementById('again').onclick=openSet;
 document.getElementById('oc').onclick=openSet;
 document.getElementById('oa').onclick=newGame;
 document.getElementById('over').onclick=e=>{ if(e.target.id==='over') e.target.classList.remove('show'); };
-// ---- More realistic wooden "clack" sounds (replace the earlier simple ones) ----
-let master=null;
-function out(){   // every sound passes through a filter that cuts the high, harsh frequencies
-  if(!master){ const lp=ctx.createBiquadFilter(), g=ctx.createGain(); lp.type='lowpass'; lp.frequency.value=opts.tone; lp.Q.value=0.4; g.gain.value=.9; lp.connect(g); g.connect(ctx.destination);
-    const cv=ctx.createConvolver(), n=Math.floor(ctx.sampleRate*.45), ir=ctx.createBuffer(2,n,ctx.sampleRate);   // a little room echo
-    for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3); }
-    cv.buffer=ir; const wg=ctx.createGain(); wg.gain.value=.22; lp.connect(cv); cv.connect(wg); wg.connect(ctx.destination); master=lp; }
-  return master;
-}
-function hit(v,j,t0){   // one soft, muffled wooden knock
-  tone(330*j,.11,'sine',.38*v,t0); tone(520*j,.08,'sine',.2*v,t0); tone(700*j,.06,'sine',.14*v,t0);
-  tone(110*j,.1,'sine',.45*v,t0,70); noise(.025,.07*v,t0,900);
-}
-Object.assign(SFX,{
-  select(){ tone(1200,.025,'sine',.05); },
-  move(){ hit(1,.94+Math.random()*.12,0); },
-  capture(){ hit(1.3,.85+Math.random()*.1,0); hit(.9,1.08,.055); noise(.06,.06,.02,600); },
-  check(){ tone(660,.4,'sine',.07); tone(990,.5,'sine',.05,.04); },
-  promote(){ hit(1,1,0); [523,659,784].forEach((f,i)=>tone(f,.3,'sine',.12,.08+i*.07)); },
-  spawn(){ tone(300,.14,'sine',.12,0,700); },
-  boom(){ tone(80,.4,'sine',.5,0,35); noise(.3,.18,0,350); },
-  setup(){ for(let i=0;i<7;i++) hit(.45,.88+Math.random()*.3,i*.075+Math.random()*.03); },
-  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,.5,'sine',.14,i*.12)); },
-  lose(){ [392,330,262].forEach((f,i)=>tone(f,.6,'sine',.14,i*.2)); }
-});
-
 // ---- Reinforcements: a free pawn on each back row ----
 function reinforce(){
   spawned=[];
@@ -973,19 +1002,8 @@ function reinforce(){
 }
 
 // ---- Main menu ----
-const PRESETS=[
-  {n:'Classic Long',d:'20 rows, normal rules',p:{}},
-  {n:'Marathon',d:'40 rows, 2 moves a turn, pawns sprint 8',p:{len:40,per:2,sprint:8}},
-  {n:'Supply Lines',d:'30 rows, new pawns keep arriving, short slides',p:{len:30,reinf:3,range:6}},
-  {n:'King’s Race',d:'Run your king to the far end, in the fog',p:{len:30,race:1,king:2,fog:3}},
-  {n:'Chaos',d:'3 moves a turn, fast pawns, strong kings',p:{len:30,per:3,pspeed:3,king:3,reinf:2}},
-  {n:'Minefield',d:'Hidden mines and bonus moves for captures',p:{len:30,mines:12,combo:1}},
-  {n:'The Tube',d:'Wrap-around board, all-knight cavalry',p:{len:24,wrap:1,army:'cav'}},
-  {n:'Long Checkers',d:'Checkers on a 20-row board, jumps are compulsory',p:{game:'checkers'}}
-];
 const $=id=>document.getElementById(id);
 
-function setOpts(p){ MENU.forEach(m=>{ if(['cpu','side','theme','pieces','sz','tone','clock','inc','talk'].includes(m.k)) return; $('o-'+m.k).value=(m.k in p)?p[m.k]:m.d; }); syncSegs(); }
 function showView(v){ ['main','help'].forEach(n=>{ $('m-'+n+'-v').hidden = n!==v; }); }
 function openMenu(v){ $('menu').classList.add('show'); showView(v||'main'); $('m-resume').hidden=!(started&&!over); $('m-resign').hidden=$('m-draw').hidden=!(started&&!over); showRec(); }
 function closeMenu(){ $('menu').classList.remove('show'); }
@@ -1059,36 +1077,11 @@ $('undo').onclick=undo;
 $('m-resign').onclick=()=>{ if(!started||over) return; const loser=cpuColor()?opts.side:turn;
   over=true; winner=other(loser); endTitle=(winner==='w'?'White':'Black')+' wins'; endSub='by resignation'; closeMenu(); say('resign');
   SFX[(opts.cpu&&winner!==opts.side)?'lose':'win'](); draw(); };
-const STAGES=[
-  {n:'Opening Moves',d:'12 rows · easy CPU',p:{len:12,cpu:1}},
-  {n:'The Long Road',d:'20 rows · medium CPU',p:{len:20,cpu:2}},
-  {n:'Fog Patrol',d:'24 rows · fog of war',p:{len:24,cpu:2,fog:3}},
-  {n:'Supply Run',d:'30 rows · reinforcements, short slides',p:{len:30,cpu:2,reinf:3,range:8}},
-  {n:'Minefield',d:'30 rows · hidden mines, hard CPU',p:{len:30,cpu:3,mines:12}},
-  {n:'King’s Gambit',d:'40 rows · king race, 2 moves a turn',p:{len:40,cpu:3,race:1,per:2,king:2}}
-];
-function campProg(){ try{ return +localStorage.getItem('longchess-camp')||0; }catch(e){ return 0; } }
-function renderStages(){ const p=campProg();
-  $('stages').innerHTML=STAGES.map((s,i)=>`<button class='pre' data-i='${i}' ${i>p?'disabled':''}><b>${i<p?'✓ ':i>p?'🔒 ':''}${i+1}. ${s.n}</b><small>${s.d}</small></button>`).join('');
-  $('camp-prog').textContent=Math.min(p,STAGES.length)+'/'+STAGES.length; }
-function startStage(i){
-  MENU.forEach(m=>{ if(['theme','pieces','sz','tone'].includes(m.k)) return; $('o-'+m.k).value=(m.k in STAGES[i].p)?STAGES[i].p[m.k]:m.d; });
-  $('o-side').value='w'; syncSegs(); nextCamp=i; newGame();
-}
-function daily(){   // same challenge for everyone on a given day
-  let s=Math.floor(Date.now()/864e5)*2654435761%4294967296; const rnd=()=>(s=(s*1664525+1013904223)%4294967296)/4294967296;
-  const pool=MENU.filter(m=>['per','range','pspeed','king','reinf','race','army','combo','mines','wrap','fog'].includes(m.k));
-  const p={len:[20,30,40][Math.floor(rnd()*3)]};
-  for(let i=0;i<3;i++){ const m=pool.splice(Math.floor(rnd()*pool.length),1)[0], alts=m.v.filter(x=>x[0]!==m.d); p[m.k]=alts[Math.floor(rnd()*alts.length)][0]; }
-  setOpts(p); newGame();
-}
 function showRec(){ try{ const r=JSON.parse(localStorage.getItem('longchess-rec')||'null'); $('rec').textContent=r?`Record vs CPU: ${r.w}W · ${r.l}L · ${r.d}D`:''; }catch(e){} }
 function onEnd(){
   if(!opts.cpu) return;
   const won=winner===opts.side, k=winner?(won?'w':'l'):'d';
   try{ const r=JSON.parse(localStorage.getItem('longchess-rec')||'{"w":0,"l":0,"d":0}'); r[k]++; localStorage.setItem('longchess-rec',JSON.stringify(r)); }catch(e){}
-  if(camp!==null && won && camp===campProg()) try{ localStorage.setItem('longchess-camp',camp+1); }catch(e){}
-  $('oa').textContent = camp!==null ? (won ? (camp+1<STAGES.length?'Next stage':'Campaign complete!') : 'Retry stage') : 'Play again';
   showRec();
 }
 
@@ -1096,21 +1089,6 @@ function onEnd(){
 
 $('oa').onclick=newGame;
 showRec();
-// ---- Nicer sounds: a soft slide before the knock, room echo, richer chimes ----
-let lastDist=1;
-Object.assign(SFX,{
-  move(){ const d=Math.min(.14,.03+lastDist*.006); noise(d,.04,0,1400); hit(1,.94+Math.random()*.12,d); },
-  capture(){ hit(1.3,.85+Math.random()*.1,0); hit(.9,1.08,.055); noise(.08,.12,.02,800); },
-  castle(){ hit(1,.9,0); hit(.9,1.1,.16); },
-  check(){ tone(784,.5,'sine',.07); tone(1175,.6,'sine',.05,.07); },
-  promote(){ hit(1,1,0); [523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.1,.1+i*.06)); },
-  win(){ [392,523,659,784,1047].forEach((f,i)=>{ tone(f,.6,'sine',.13,i*.11); tone(f*2,.4,'sine',.04,i*.11); }); },
-  lose(){ [330,294,262,196].forEach((f,i)=>tone(f,.7,'sine',.13,i*.22)); },
-  boom(){ tone(70,.5,'sine',.55,0,30); noise(.4,.2,0,300); noise(.12,.15,0,1500); },
-  select(){ tone(1000,.03,'sine',.05); tone(1500,.02,'sine',.025,.01); },
-  snakeEat(){ tone(520,.09,'sine',.18,0,780); tone(780,.1,'sine',.1,.06); },
-  snakeDie(){ tone(180,.45,'triangle',.25,0,55); noise(.15,.1,0,500); }
-});
 
 // ---- Snake (Google-style) ----
 const SN={cfgs:{Classic:[8,16],Long:[8,32]},mode:'Classic'};
@@ -1256,7 +1234,6 @@ const ic=n=>`<svg class='ic' viewBox='0 0 24 24' fill='currentColor' stroke='cur
 $('snd').innerHTML=ic('sound'); $('chatbtn').innerHTML=ic('chat'); $('undo').innerHTML=ic('undo'); $('again').innerHTML=ic('menu');
 $('sx').innerHTML=ic('close'); $('gx').innerHTML=ic('close'); $('sci').innerHTML=ic('apple'); $('sbi').innerHTML=ic('trophy');
 $('m-play').innerHTML=ic('play')+' Play Chess'; $('mm-go').innerHTML=ic('play')+' Start';
-SFX.sunGet=()=>tone(880,.1,'sine',.1,0,1320);
 
 // ---- Garden Defense (plants vs zombies style, original art) ----
 const GD_SVG={
@@ -1402,8 +1379,6 @@ Object.assign(ICONS,{
   mine:`<circle cx='12' cy='12' r='5'/><path d='M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3' fill='none'/>`
 });
 $('hint').innerHTML=ic('bulb'); $('swfi').innerHTML=ic('flag'); $('swx').innerHTML=ic('close');
-SFX.mow=()=>tone(150,.5,'sawtooth',.08,0,70);
-SFX.horn=()=>{ tone(110,.7,'sawtooth',.12,0,90); tone(165,.7,'sawtooth',.08,.02,135); };
 TALK.hint=[`Asking for help? Even your hints need hints.`,`Oh, now you need me to play for you? Fine. Watch and learn.`,`A hint won't fix a plan that doesn't exist.`];
 function hint(){   // shows the best move the hard CPU can find for you
   if(over||rvLive||!started||$('menu').classList.contains('show')||(opts.cpu&&turn!==opts.side)) return;
@@ -1486,7 +1461,7 @@ function rvUpdate(){
 $('rv0').onclick=()=>rvGo(0); $('rv1').onclick=()=>rvStep(-1); $('rv2').onclick=()=>rvStep(1); $('rv3').onclick=()=>rvGo(snaps.length);
 $('flip').onclick=()=>{ flip=!flip; draw(); };
 $('rvc').onclick=()=>{ const b=$('rvc'); try{ navigator.clipboard.writeText(pgn()); b.textContent='Copied'; }catch(e){ b.textContent='Failed'; } setTimeout(()=>{ b.textContent='Copy'; },1400); };
-addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||!started||$('menu').classList.contains('show')) return; const k=e.key; if(k==='ArrowLeft') rvStep(-1); else if(k==='ArrowRight') rvStep(1); else if(k==='ArrowUp'||k==='Home'){ e.preventDefault(); rvGo(0); } else if(k==='ArrowDown'||k==='End'){ e.preventDefault(); rvGo(snaps.length); } });
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey||!started||$('menu').classList.contains('show')) return; const k=e.key; if(k==='h'||k==='H') hint(); else if(k==='f'||k==='F'){ flip=!flip; draw(); } else if(k==='u'||k==='U') undo(); else if(k==='ArrowLeft') rvStep(-1); else if(k==='ArrowRight') rvStep(1); else if(k==='ArrowUp'||k==='Home'){ e.preventDefault(); rvGo(0); } else if(k==='ArrowDown'||k==='End'){ e.preventDefault(); rvGo(snaps.length); } });
 
 // Promotion: choose the new piece
 function pickPromo(cb){
@@ -1518,6 +1493,7 @@ function mini(){
 }
 $('mini').onclick=e=>{ const R=$('mini').getBoundingClientRect(), B=$('board').getBoundingClientRect(); scrollTo({top:scrollY+B.top+(e.clientY-R.top)/R.height*B.height-innerHeight/2,behavior:'smooth'}); };
 addEventListener('scroll',()=>{ if(!mq){ mq=1; requestAnimationFrame(()=>{ mq=0; mini(); }); } },{passive:true});
+addEventListener('resize',()=>mini());
 
 // ================= Chess.com-style features =================
 let plies=[], pre=null, ann=[], annFrom=null, drag=null, dragged=false;
@@ -1547,14 +1523,14 @@ function halfmoves(curReset){ if(curReset) return 0; let k=1; for(let i=plies.le
 function rowsOf(){
   const rows=[]; let row=null;
   plies.forEach((p,i)=>{
-    if(p.c==='w'){ if(!row||row.w||row.b) rows.push(row={n:rows.length+1,w:null,b:null}); row.w={t:p.n,i:i+1}; }
-    else{ if(!row||row.b) rows.push(row={n:rows.length+1,w:null,b:null}); row.b={t:p.n,i:i+1}; }
+    if(p.c==='w'){ if(!row||row.w||row.b) rows.push(row={n:rows.length+1,w:null,b:null}); row.w={t:p.n,q:p.q,i:i+1}; }
+    else{ if(!row||row.b) rows.push(row={n:rows.length+1,w:null,b:null}); row.b={t:p.n,q:p.q,i:i+1}; }
   });
   return rows;
 }
 function renderMoves(){
   const cur=rvLive?rvIdx:plies.length, mv=$('moves');
-  const cell=m=>m?`<span class='mv${m.i===cur?' cur':''}' data-i='${m.i}'>${m.t}</span>`:`<span class='mv'>…</span>`;
+  const cell=m=>m?`<span class='mv${m.i===cur?' cur':''}' data-i='${m.i}'>${m.t}${m.q?`<i class='q ${m.q==='??'?'qq':m.q==='?'?'q1':'q0'}'>${m.q}</i>`:''}</span>`:`<span class='mv'>…</span>`;
   let h=rowsOf().map(r=>`<div class='mr'><span class='mn'>${r.n}.</span>${cell(r.w)}${cell(r.b)}</div>`).join('');
   if(over&&!rvLive) h+=`<div class='mr res'>${winner==='w'?'1-0':winner==='b'?'0-1':'½-½'}</div>`;
   mv.innerHTML=h;
@@ -1564,7 +1540,7 @@ function renderMoves(){
 $('moves').onclick=e=>{ const m=e.target.closest('.mv[data-i]'); if(m&&started) rvGo(+m.dataset.i); };
 function pgn(){
   const res=over?(winner==='w'?'1-0':winner==='b'?'0-1':'1/2-1/2'):'*';
-  const mt=rowsOf().map(r=>r.n+'. '+(r.w?r.w.t:'...')+(r.b?' '+r.b.t:'')).join(' ');
+  const mt=rowsOf().map(r=>r.n+'. '+(r.w?r.w.t+(r.w.q||''):'...')+(r.b?' '+r.b.t+(r.b.q||''):'')).join(' ');
   return `[Event "Long Chess"]\n[Variant "${W}x8 board"]\n[Result "${res}"]\n\n${mt} ${res}`;
 }
 
@@ -1786,7 +1762,7 @@ function track(){
   const s=stGet(), won=winner===opts.side;
   s.games++;
   if(!winner) s.d++;
-  else if(won){ s.w++; s.streak++; s.best=Math.max(s.best,s.streak); s.lv[opts.cpu]=(s.lv[opts.cpu]||0)+1; s.rows=Math.max(s.rows,W); if(!s.fast||plies.length<s.fast) s.fast=plies.length; }
+  else if(won){ s.w++; s.streak++; s.best=Math.max(s.best,s.streak); s.lv[opts.cpu]=(s.lv[opts.cpu]||0)+1; s.rows=Math.max(s.rows,W); if(plies.length&&(!s.fast||plies.length<s.fast)) s.fast=plies.length; }
   else{ s.l++; s.streak=0; }
   s.caps+=caps[opts.side].length; s.promos+=plies.filter(p=>p.c===opts.side&&p.n.includes('=')).length;
   try{ localStorage.setItem(STK,JSON.stringify(s)); }catch(e){}
@@ -1807,7 +1783,7 @@ const _onEnd=onEnd; onEnd=function(){ _onEnd(); track(); stRender(); };
 // ================= Evaluation bar that understands the position =================
 // It looks for checkmate in one for the side to move, then looks two moves ahead (with captures)
 // so hanging pieces and trades are counted. Results are remembered so each position is only studied once.
-const evCache=new Map(); let evTimer=0, evNodes=0;
+const evCache=new Map(); let evTimer=0, evNodes=0, evMax=20000, evTime=0, evAbort=false;
 function hasLegal(b,color){ for(let r=0;r<H;r++) for(let c=0;c<W;c++){ const p=b[r][c]; if(p&&p.c===color&&legalMoves(b,r,c).length) return true; } return false; }
 function mateIn1(b,color){
   if(opts.game==='checkers') return false;
@@ -1819,7 +1795,7 @@ function mateIn1(b,color){
   return false;
 }
 function evSearch(b,color,d,alpha,beta){
-  if(++evNodes>20000) return score(b,color);
+  if(evAbort||++evNodes>evMax||(evTime&&(evNodes&255)===0&&performance.now()>evTime)){ evAbort=true; return score(b,color); }
   const opp=color==='w'?'b':'w';
   let ms=listMoves(b,color,false), best;
   if(d<=0){ best=score(b,color); if(best>=beta||d<=-3) return best; if(best>alpha) alpha=best; ms=ms.filter(m=>b[m[2]][m[3]]); }   // only captures at the end of the search
@@ -1840,21 +1816,38 @@ function evShow(w){
   el.title='Evaluation '+el.dataset.t;
   el.style.visibility=(opts.fog&&opts.cpu)?'hidden':'visible';
 }
+let evStart=null;
+const PNAME={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn',M:'checker',D:'king checker'};
+function qualify(w){   // rate the move that was just played (?! ? ??) by how much the evaluation dropped
+  if(rvLive||opts.game==='checkers') return;
+  const n=plies.length;
+  if(!n){ evStart=w; return; }
+  const p=plies[n-1]; if(p.e!==undefined) return;
+  p.e=w;
+  const prev=n>1?plies[n-2].e:evStart; if(prev==null) return;
+  const d=(p.c==='w'?1:-1)*(w-prev), mated=(p.c==='w'?-w:w)>=900;
+  p.q=(mated||d<=-3)?'??':d<=-1.5?'?':d<=-.8?'?!':'';
+  if(p.q){ renderMoves(); if(p.q==='??'&&opts.cpu&&opts.talk) say(p.c===cpuColor()?'cpuSlip':'plrBlunder'); }
+}
 function evUpdate(){
   if(over&&!rvLive){ evShow(winner==='w'?1000:winner==='b'?-1000:0); return; }
   const key=pk(board,turn)+opts.game, hit=evCache.get(key);
-  if(hit!==undefined){ evShow(hit); return; }
+  if(hit!==undefined){ evShow(hit); qualify(hit); return; }
   evShow(score(board,'w'));   // quick first guess, then the real answer a moment later
   clearTimeout(evTimer);
   evTimer=setTimeout(()=>{
     if(key!==pk(board,turn)+opts.game) return;
     let w;
     if(mateIn1(board,turn)) w=(turn==='w'?1:-1)*1000;
-    else{ evNodes=0; const v=evSearch(board,turn,2,-9999,9999); w=turn==='w'?v:-v; }
+    else{ evNodes=0; evAbort=false; const v=evSearch(board,turn,2,-9999,9999); w=turn==='w'?v:-v; }
     if(evCache.size>400) evCache.clear();
-    evCache.set(key,w); evShow(w);
+    evCache.set(key,w); evShow(w); qualify(w);
   },40);
 }
+Object.assign(TALK,{
+  plrBlunder:[`Ooh. That one is going on the highlight reel. Mine, not yours.`,`Did you mean to do that? Please say no.`,`That move cost you. A lot.`,`I'm not saying that was a blunder. I'm saying I'm thankful.`],
+  cpuSlip:[`Okay, that was on purpose. Obviously.`,`Interesting. I meant that as a trap.`,`Don't get used to this. One lucky break.`]
+});
 
 // ---- Castling buttons, and chess-board labels shared by Snake and Garden Defense ----
 function castleUI(){
@@ -1895,7 +1888,8 @@ $('m-resign').innerHTML=ic('flag')+' Resign game'; $('m-draw').innerHTML=ic('equ
 const TABICON={'Board':'grid','Rules':'book','Twists':'bolt','Match':'target','Look':'palette','Sound':'sound','Stats':'chart','More games':'dice'};
 setTimeout(()=>{   // runs after every tab exists
   document.querySelectorAll('.tabs button').forEach(b=>{ const n=b.textContent.trim(); if(TABICON[n]) b.innerHTML=ic(TABICON[n])+'<span>'+n.replace('&','&amp;')+'</span>'; });
-  const ct=document.querySelector('.ct'); if(ct) ct.insertAdjacentHTML('afterend','<p class="cs">Choose your rules, then press Play Chess.</p>');
+  const ct=document.querySelector('.ct'); if(ct){ ct.insertAdjacentHTML('afterend','<p class="cs">Choose your rules, then press Play Chess. <button type="button" id="rst">Reset rules</button></p>');
+    $('rst').onclick=()=>{ MENU.slice(0,MENU.findIndex(m=>m.k==='cpu')).forEach(m=>{ if(m.k!=='game'&&m.k!=='start') $('o-'+m.k).value=m.d; }); syncSegs(); }; }
 },0);
 function sumUpdate(){   // the little "Your game" chips under the Play button
   const el=$('sum'); if(!el) return;
@@ -1909,7 +1903,6 @@ function sumUpdate(){   // the little "Your game" chips under the Play button
 // ================= Sound: a cleaner, more natural "tok" for the pieces =================
 // Each piece sound is a few very short, fast-fading tones (like the parts of a wooden knock),
 // a low thump from the board, and a tiny click. There is no echo or whoosh any more.
-let masterG=null;
 function out(){
   if(!master){
     const lp=ctx.createBiquadFilter(), comp=ctx.createDynamicsCompressor(), g=ctx.createGain();
@@ -1939,18 +1932,6 @@ function knock(v,p,t0){
   tone(S.th[0]*p,.055,'sine',S.th[2]*v,t0,S.th[1]*p);
   noise(.008,S.click*v,t0,S.ck);
 }
-Object.assign(SFX,{
-  select(){ tone(1800,.03,'sine',.05); noise(.004,.05,0,3500); },
-  move(){ knock(1,.95+Math.random()*.1,0); },
-  capture(){ knock(1.3,.9+Math.random()*.08,0); knock(.5,1.12,.05); },
-  castle(){ knock(1,.92,0); knock(.9,1.06,.13); },
-  check(){ tone(880,.12,'triangle',.07); tone(1175,.2,'triangle',.06,.09); },
-  promote(){ knock(1,1,0); [784,988,1319].forEach((f,i)=>tone(f,.16,'triangle',.07,.1+i*.07)); },
-  setup(){ for(let i=0;i<7;i++) knock(.5,.88+Math.random()*.3,i*.08+Math.random()*.03); },
-  win(){ [523,659,784,1047].forEach((f,i)=>{ tone(f,.5,'triangle',.09,i*.1); tone(f*2,.3,'sine',.03,i*.1); }); },
-  lose(){ [440,392,330].forEach((f,i)=>tone(f,.6,'triangle',.09,i*.2)); },
-  draw(){ tone(440,.35,'triangle',.08); tone(440,.35,'triangle',.08,.22); }
-});
 // Settings saved by an older version (like the old sound tone) may not match any choice now: use the default
 MENU.forEach(m=>{ const s=$('o-'+m.k); if(s&&s.value==='') s.value=m.d; }); syncSegs();
 
